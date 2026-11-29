@@ -5,7 +5,7 @@
 # remote debugging server at chrome://inspect/#remote-debugging first; Chrome
 # asks to allow the connection once per MCP process.
 #
-# Linux (host): no display, so the MCP launches headed Chrome with its default
+# Linux (headless): no display, so the MCP launches headed Chrome with its default
 # persistent profile on a private Xvfb. Xvfb runs under `setpriv --pdeathsig` and
 # the MCP is exec'd in this PID, so Xvfb dies with the MCP however it exits.
 set -euo pipefail

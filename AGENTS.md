@@ -86,11 +86,17 @@ owns the executable users will actually run.
 
 ### Host-Scoped System Setup
 
-`platform/linux/setup-host.sh` owns `host`'s Ubuntu 24.04 host setup, the only system-level
-configuration outside Nix: the `America/Los_Angeles` system timezone, the public inbound firewall
-(`host-firewall.nft` and its unit), Tailscale, and Docker with `setup-host-docker.sh`'s log
-rotation and build-cache GC. `setup_linux_system` in `install.sh` runs it on `host` when sudo
-will not prompt; the script also checks the hostname itself because it is run by hand too.
+This repo is host agnostic: nothing here names or describes a specific
+machine's system level setup. Host specific configuration (system timezone,
+inbound firewall and its systemd unit, Tailscale, Docker daemon settings,
+and similar) lives in the private vicyap/homebase repo under
+`machines/<hostname>/`, one folder per machine. `setup_linux_system` in
+`install.sh` is generic: on Linux it looks for a homebase clone at
+`~/homebase` (or `$HOMEBASE_DIR`) and, when `machines/<hostname>/` holds a
+setup script for this host, runs it when sudo will not prompt. The host
+setup scripts also check the hostname themselves because they are run by
+hand too. Never add host specific files or machine names for a specific
+host's system setup back into this public repo.
 
 ## Agent Configuration
 

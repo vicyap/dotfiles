@@ -64,6 +64,17 @@ Home Manager activation is generic by OS and architecture. Ubuntu hosts use the
 `ubuntu-<nix-system>` flake output, and macOS hosts use nix-darwin when a
 host-specific Darwin config exists, otherwise `macos-<nix-system>`.
 
+## Host specific setup
+
+This repo is host agnostic and public. Anything that names or describes a
+specific machine (system level setup, firewall rules, systemd units) lives
+in the private vicyap/homebase repo under `machines/<hostname>/`, one
+folder per machine. On Linux, the installer delegates to a homebase clone
+at `~/homebase` (or `$HOMEBASE_DIR`) when one is present and a setup
+script exists for the current hostname. Machines without a homebase
+clone simply skip that step. Bootstrap order on a new machine: this repo
+first (zero auth), then homebase host setup for that machine, if any.
+
 ## Agent skills
 
 `agent-skills.txt` lists each managed skill alongside its source. Every

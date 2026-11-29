@@ -179,10 +179,29 @@ setup_nix() {
     prepend_path "$HOME/.nix-profile/bin"
 }
 
-# host is the only host with system-level configuration outside Nix.
+# Host specific system setup lives in the private homebase repo, under
+# machines/<hostname>/, never in this public repo. This step delegates to a
+# homebase clone when one is present; machines without one, or without a
+# folder for their hostname, have no system setup beyond Nix.
 setup_linux_system() {
-    local script="$DOTFILES_DIR/platform/linux/setup-host.sh"
-    if [[ "$(uname -s)" != Linux || "$(hostname -s 2>/dev/null || hostname)" != host ]]; then
+    if [[ "$(uname -s)" != Linux ]]; then
+        echo "  Skipped: no system configuration for this host"
+        return 0
+    fi
+    local host
+    host="$(hostname -s 2>/dev/null || hostname)"
+    local homebase_dir="${HOMEBASE_DIR:-$HOME/homebase}"
+    if [[ ! -d "$homebase_dir" && -d "$HOME/muse/homebase" ]]; then
+        homebase_dir="$HOME/muse/homebase"
+    fi
+    local machine_dir="$homebase_dir/machines/$host"
+    local script=""
+    if [[ -f "$machine_dir/setup-$host.sh" ]]; then
+        script="$machine_dir/setup-$host.sh"
+    elif [[ -f "$machine_dir/setup.sh" ]]; then
+        script="$machine_dir/setup.sh"
+    fi
+    if [[ -z "$script" ]]; then
         echo "  Skipped: no system configuration for this host"
         return 0
     fi
@@ -192,7 +211,7 @@ setup_linux_system() {
     if sudo -n true 2>/dev/null || is_interactive; then
         bash "$script" || echo "  Warning: $script did not complete"
     else
-        echo "  Skipped: needs sudo — run manually: bash $script"
+        echo "  Skipped: needs sudo, run manually: bash $script"
     fi
 }
 
