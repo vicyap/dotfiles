@@ -66,14 +66,11 @@ host-specific Darwin config exists, otherwise `macos-<nix-system>`.
 
 ## Host specific setup
 
-This repo is host agnostic and public. Anything that names or describes a
-specific machine (system level setup, firewall rules, systemd units) lives
-in the private vicyap/homebase repo under `machines/<hostname>/`, one
-folder per machine. On Linux, the installer delegates to a homebase clone
-at `~/homebase` (or `$HOMEBASE_DIR`) when one is present and a setup
-script exists for the current hostname. Machines without a homebase
-clone simply skip that step. Bootstrap order on a new machine: this repo
-first (zero auth), then homebase host setup for that machine, if any.
+This repo is public and holds no host specific system level setup
+(firewall rules, systemd units, host provisioning). That lives in the
+private vicyap/homebase repo under `machines/<hostname>/`. Bootstrap
+order on a new machine: this repo first (zero auth), then homebase
+host setup for that machine, if any.
 
 ## Agent skills
 

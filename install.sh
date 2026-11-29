@@ -184,24 +184,11 @@ setup_nix() {
 # homebase clone when one is present; machines without one, or without a
 # folder for their hostname, have no system setup beyond Nix.
 setup_linux_system() {
-    if [[ "$(uname -s)" != Linux ]]; then
-        echo "  Skipped: no system configuration for this host"
-        return 0
-    fi
-    local host
-    host="$(hostname -s 2>/dev/null || hostname)"
-    local homebase_dir="${HOMEBASE_DIR:-$HOME/homebase}"
-    if [[ ! -d "$homebase_dir" && -d "$HOME/muse/homebase" ]]; then
-        homebase_dir="$HOME/muse/homebase"
-    fi
-    local machine_dir="$homebase_dir/machines/$host"
-    local script=""
-    if [[ -f "$machine_dir/setup-$host.sh" ]]; then
-        script="$machine_dir/setup-$host.sh"
-    elif [[ -f "$machine_dir/setup.sh" ]]; then
-        script="$machine_dir/setup.sh"
-    fi
-    if [[ -z "$script" ]]; then
+    local host homebase_dir script
+    host="$(hostname -s 2>/dev/null || true)"
+    homebase_dir="${HOMEBASE_DIR:-$HOME/homebase}"
+    script="$homebase_dir/machines/$host/setup.sh"
+    if [[ "$(uname -s)" != Linux || -z "$host" || ! -f "$script" ]]; then
         echo "  Skipped: no system configuration for this host"
         return 0
     fi

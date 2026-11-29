@@ -86,17 +86,13 @@ owns the executable users will actually run.
 
 ### Host-Scoped System Setup
 
-This repo is host agnostic: nothing here names or describes a specific
-machine's system level setup. Host specific configuration (system timezone,
-inbound firewall and its systemd unit, Tailscale, Docker daemon settings,
-and similar) lives in the private vicyap/homebase repo under
-`machines/<hostname>/`, one folder per machine. `setup_linux_system` in
-`install.sh` is generic: on Linux it looks for a homebase clone at
-`~/homebase` (or `$HOMEBASE_DIR`) and, when `machines/<hostname>/` holds a
-setup script for this host, runs it when sudo will not prompt. The host
-setup scripts also check the hostname themselves because they are run by
-hand too. Never add host specific files or machine names for a specific
-host's system setup back into this public repo.
+Nothing here holds a specific machine's system level setup (system
+timezone, inbound firewall and its systemd unit, Tailscale, Docker
+daemon settings, and similar). That lives in the private vicyap/homebase
+repo under `machines/<hostname>/`, one folder per machine; see
+`setup_linux_system` in `install.sh` for how the installer delegates to
+it. Never add host specific system setup or firewall rules back into
+this public repo.
 
 ## Agent Configuration
 
