@@ -37,6 +37,9 @@ git diff --check || status=1
 note "Keep Awake input and unavailable-service checks"
 bash "$REPO/scripts/test-keep-awake.sh" || status=1
 
+note "Record Screen input, config, and install checks"
+bash "$REPO/scripts/test-record-screen.sh" || status=1
+
 note "temp-\$HOME symlink convergence"
 # Not `( ... ) || status=1`: bash ignores errexit inside a subshell that is part
 # of an || list, which would let every unchecked failure below pass.

@@ -7,6 +7,7 @@
   imports = [
     ./common.nix
     ./keep-awake.nix
+    ./record-screen.nix
   ];
 
   networking.hostName = "lima";
@@ -41,6 +42,7 @@
       upgrade = false;
     };
     casks = [
+      "obs"
       "secretive"
       "font-jetbrains-mono-nerd-font"
       "xcodes-app"

@@ -1,0 +1,74 @@
+{
+    "name": "Record Screen",
+    "version": 2,
+    "current_scene": "Scene",
+    "current_program_scene": "Scene",
+    "scene_order": [
+        {
+            "name": "Scene"
+        }
+    ],
+    "AuxAudioDevice1": {
+        "name": "Mic/Aux",
+        "uuid": "0a6a9808-b7eb-4079-935e-24133b29ab4e",
+        "id": "coreaudio_input_capture",
+        "versioned_id": "coreaudio_input_capture",
+        "settings": {
+            "device_id": "default"
+        },
+        "mixers": 3
+    },
+    "sources": [
+        {
+            "name": "Main Display",
+            "uuid": "d6cb9fcc-efc7-4453-b078-d1dac1d0706c",
+            "id": "screen_capture",
+            "versioned_id": "screen_capture",
+            "settings": {
+                "type": 0,
+                "display_uuid": "",
+                "show_cursor": true,
+                "hide_obs": true
+            },
+            "mixers": 5
+        },
+        {
+            "name": "Scene",
+            "uuid": "e61e1971-e8da-4268-9a21-6e6d4c68aaf4",
+            "id": "scene",
+            "versioned_id": "scene",
+            "settings": {
+                "id_counter": 1,
+                "custom_size": false,
+                "items": [
+                    {
+                        "name": "Main Display",
+                        "source_uuid": "d6cb9fcc-efc7-4453-b078-d1dac1d0706c",
+                        "id": 1,
+                        "visible": true,
+                        "align": 5,
+                        "pos": {
+                            "x": 0.0,
+                            "y": 0.0
+                        },
+                        "scale": {
+                            "x": 1.0,
+                            "y": 1.0
+                        },
+                        "bounds_type": 2,
+                        "bounds_align": 0,
+                        "bounds": {
+                            "x": 3600.0,
+                            "y": 2338.0
+                        }
+                    }
+                ]
+            },
+            "mixers": 0
+        }
+    ],
+    "groups": [],
+    "transitions": [],
+    "current_transition": "Fade",
+    "transition_duration": 300
+}
