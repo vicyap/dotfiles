@@ -45,6 +45,10 @@ with status 2; a failed read or change exits with status 1.
   runs it with `argv[0]` set to `keep-awake`.
 - `KeepAwakeControl` is the WidgetKit extension that draws the switch. It reads
   `SleepDisabled` from the IOKit power management root domain.
+- The app icon, which Control Center shows beside Keep Awake in Edit
+  Controls, is an Icon Composer icon in `App/AppIcon.icon` with an original
+  mug drawing. The switch's cup is an SF Symbol, and Apple's terms do not allow
+  SF Symbols in app icons.
 - Control Center redraws the switch right after each click. After a
   `keep-awake on` or `off`, the command asks Control Center to redraw the
   switch, but macOS defers redraws that a process outside Control Center
