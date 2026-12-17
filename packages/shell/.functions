@@ -376,7 +376,7 @@ function ff {
 # Startup
 # ---------------------------------------------------------------------------
 
-# Upgrade reminder: a one-line tip once the last `dotfiles upgrade` finished two
+# Upgrade reminder: a one-line tip once the last `dotfiles upgrade` finished four
 # or more weeks ago (refresh_upstream in install.sh writes the stamp; no stamp,
 # no tip). Goes to stderr and only on a terminal, so piped `zsh -i -c` and agent
 # shells stay clean.
@@ -384,7 +384,7 @@ function _dotfiles_upgrade_reminder {
   local stamp="${XDG_STATE_HOME:-$HOME/.local/state}/dotfiles/last-upgrade" last=
   [[ -r "$stamp" ]] && read -r last <"$stamp"
   case "$last" in '' | *[!0-9]*) return ;; esac
-  if (($(date +%s) - last >= 14 * 86400)); then
+  if (($(date +%s) - last >= 28 * 86400)); then
     echo "tip: run dotfiles upgrade" >&2
   fi
 }
