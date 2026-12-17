@@ -38,7 +38,7 @@ access. macOS asks the first time each is used.
   a crash and records at once.
 - Each recording gets its own folder in `~/Downloads`, named by start time:
   `obs_YYYY-MM-DD_hh-mm-ss/obs_YYYY-MM-DD_hh-mm-ss.mp4`. The video is HEVC at
-  30 fps with constant quality. Track 1 is the mix, track 2 the microphone, and
+  the full 3600×2338, 30 fps, with constant quality. Track 1 is the mix, track 2 the microphone, and
   track 3 system audio.
 - When a recording ends, however it ends, its audio tracks are also saved beside
   it as `…_mix.m4a`, `…_mic.m4a`, and `…_system-audio.m4a`, copied without
