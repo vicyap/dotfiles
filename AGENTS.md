@@ -33,6 +33,13 @@ declared agent skills.
 `refresh_upstream` does the expensive network refresh (flake update, Brewfile/apt,
 mise upgrades, the codex CLI, Claude/Codex plugins).
 
+The user applies changes only through `dotfiles pull`; docs give it, not a
+`darwin-rebuild` command, as the apply step. On a macOS host with a
+`darwinConfigurations` entry it runs `sudo darwin-rebuild switch --flake
+~/.dotfiles#<host>`, which reads the repo as a git flake: files git does not
+track are invisible to Nix, so a module that imports a new untracked file fails
+to evaluate. Commit new files before asking for a `dotfiles pull`.
+
 Platform packages are installed by `install_platform_packages`:
 ```bash
 brew bundle --file=platform/macos/Brewfile   # macOS
