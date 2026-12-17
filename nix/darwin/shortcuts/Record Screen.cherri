@@ -4,7 +4,7 @@ mic. The script lives in /etc so dotfiles pull updates it without a re-import;
 see nix/darwin/record-screen.md.
 */
 #define color red
-#define glyph videoIcon
+#define glyph circle
 #define mac true
 
 #include 'actions/mac'
