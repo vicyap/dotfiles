@@ -40,6 +40,7 @@
     casks = [
       "obs"
       "secretive"
+      "swiftbar"
       "font-jetbrains-mono-nerd-font"
       "xcodes-app"
     ];
