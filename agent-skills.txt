@@ -1,4 +1,3 @@
 # Source followed by the skills managed from that source.
-./packages/agents/.agents/skills design-interfaces event-sourcing prep-audio-for-transcription simplify writer-editor
 resend/resend-skills resend
 usetemi/skills ask-clarifying-questions ddd fly-io observability software-design tailscale
