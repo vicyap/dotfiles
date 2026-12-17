@@ -16,35 +16,11 @@ obs_running() {
     pgrep -xq -U "$(id -u)" OBS
 }
 
-# Log names are start timestamps, so the last one in glob order is the newest.
-newest_log() {
-    local log newest=''
-    for log in "$obs/logs"/*.txt; do
-        [[ -f "$log" ]] && newest="$log"
-    done
-    printf '%s' "$newest"
-}
-
-# A crashed session leaves its last Start marker behind, so a recording also
-# needs a running OBS.
-recording() {
-    local log
-    obs_running || return 1
-    log="$(newest_log)"
-    [[ -n "$log" ]] || return 1
-    [[ "$(grep -E '==== Recording (Start|Stop) ' "$log" | tail -n 1)" == *'Recording Start'* ]]
-}
-
-# Sends OBS a standard app request: terminate is the Quit menu item, hide is Cmd-H.
-obs_app() {
-    osascript -l JavaScript -e "ObjC.import('AppKit');
-\$.NSRunningApplication.runningApplicationsWithBundleIdentifier('com.obsproject.obs-studio').js.forEach((app) => app.$1);" >/dev/null
-}
-
+# Quitting OBS stops and saves its recording. This is OBS's Quit menu item.
 quit_obs() {
     local attempt
-    obs_running || return 0
-    obs_app terminate
+    osascript -l JavaScript -e 'ObjC.import("AppKit");
+$.NSRunningApplication.runningApplicationsWithBundleIdentifier("com.obsproject.obs-studio").js.forEach((app) => app.terminate);' >/dev/null
     for ((attempt = 0; attempt < 60; attempt++)); do
         obs_running || return 0
         sleep 1
@@ -57,7 +33,8 @@ main_display_uuid() {
 ObjC.castRefToObject($.CFUUIDCreateString(null, $.CGDisplayCreateUUIDFromDisplayID($.CGMainDisplayID()))).js'
 }
 
-# OBS rewrites the collection when it quits, so this runs only while it is closed.
+# OBS records black without a display ID. OBS rewrites the collection when it
+# quits, so this runs only while it is closed.
 capture_main_display() {
     local uuid tmp
     uuid="$(main_display_uuid)" || fail 'Could not find the main display.'
@@ -72,30 +49,18 @@ capture_main_display() {
     mv "$tmp" "$collection"
 }
 
+# Runs only while OBS is closed.
 start() {
-    local before log attempt
     # OBS falls back to its last collection and profile when the named ones are missing.
     [[ -f "$collection" && -f "$profile/basic.ini" ]] \
         || fail 'Record Screen is not set up in OBS. Run dotfiles pull, then try again.'
-    quit_obs
     # With OBS closed, any crash marker is stale. OBS would ask about safe mode
     # before starting, and the recording would wait on that dialog.
     rm -f "$obs/.sentinel"/run_*
     capture_main_display
-    before="$(newest_log)"
-    # Not --minimize-to-tray: OBS 33.0.3 started that way crashes when it quits,
-    # and its next launch offers safe mode. Hiding it like Cmd-H quits cleanly.
+    # Not --minimize-to-tray: OBS 33.0.3 started that way crashes when it quits.
     open -b com.obsproject.obs-studio --args \
         --collection "$name" --profile "$name" --startrecording
-    for ((attempt = 0; attempt < 30; attempt++)); do
-        sleep 1
-        log="$(newest_log)"
-        if [[ -n "$log" && "$log" != "$before" ]] && grep -q '==== Recording Start ' "$log"; then
-            obs_app hide
-            return 0
-        fi
-    done
-    fail 'OBS opened but did not start recording. Switch to OBS to see why.'
 }
 
 # Sets key=value in [section] of an INI file, adding the section or key when missing.
@@ -125,8 +90,8 @@ install_config() {
     mkdir -p "$obs/basic/scenes" "$profile"
     install -m 644 "$source/Record_Screen.json" "$collection"
     install -m 644 "$source/basic.ini" "$source/recordEncoder.json" "$profile/"
+    # The stop click quits OBS, which would otherwise ask to confirm.
     set_ini "$obs/user.ini" General ConfirmOnExit false
-    set_ini "$obs/user.ini" BasicWindow SysTrayEnabled true
 }
 
 usage() {
@@ -136,7 +101,7 @@ usage() {
 case "${1:-}" in
     toggle)
         [[ $# == 1 ]] || usage
-        if recording; then
+        if obs_running; then
             quit_obs
         else
             start
@@ -144,9 +109,7 @@ case "${1:-}" in
         ;;
     status)
         [[ $# == 1 ]] || usage
-        if recording; then
-            echo recording
-        elif obs_running; then
+        if obs_running; then
             echo open
         else
             echo closed

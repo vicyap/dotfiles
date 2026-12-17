@@ -9,7 +9,7 @@ Control Center label stays **Record Screen**; a dialog appears only on errors.
 Apply it with `dotfiles pull`, with OBS closed. The pull installs OBS with
 Homebrew and copies the **Record Screen** scene collection and profile from
 `nix/darwin/record-screen/` into OBS. It also turns off OBS's exit
-confirmation and turns on its menu bar icon. Each pull replaces the collection
+confirmation, since the stop click quits OBS. Each pull replaces the collection
 and profile, so changes made to them in OBS last only until the next pull. When
 OBS is running, the pull skips the copy and prints a warning, because OBS writes
 its settings back when it quits.
@@ -29,14 +29,13 @@ access. macOS asks the first time each is used.
 
 ## Behavior
 
-- If OBS is recording, a click quits OBS, which stops and saves the recording.
-- Otherwise a click quits any open OBS, points the capture at the current main
-  display, and starts OBS recording with the Record Screen collection and
-  profile. When the recording has started, OBS is hidden as with Cmd-H: its Dock
-  and menu bar icons stay, and its window can flash briefly at launch. The
-  capture leaves out OBS's own windows.
-- A start click with OBS closed removes OBS's crash marker, so OBS skips its
-  safe mode question after a crash and records at once.
+- If OBS is open, a click quits it, which stops and saves any recording. If you
+  opened OBS yourself, that click only quits it; click again to record.
+- If OBS is closed, a click points the capture at the current main display and
+  opens OBS recording with the Record Screen collection and profile. OBS stays
+  open and visible while it records. The capture leaves out OBS's own windows.
+- A start click removes OBS's crash marker, so OBS skips its safe mode question
+  after a crash and records at once.
 - Each recording gets its own folder in `~/Downloads`, named by start time:
   `obs_YYYY-MM-DD_hh-mm-ss/obs_YYYY-MM-DD_hh-mm-ss.mp4`. The video is HEVC at
   30 fps.
@@ -56,9 +55,8 @@ each time it quits.
 /etc/record-screen/helper status
 ```
 
-`status` prints `recording`, `open`, or `closed`. Recording state comes from the
-`==== Recording Start` and `==== Recording Stop` markers in OBS's newest log in
-`~/Library/Application Support/obs-studio/logs/`. OBS crash reports are in
+`status` prints `open` or `closed`. OBS's logs are in
+`~/Library/Application Support/obs-studio/logs/`, and its crash reports in
 `~/Library/Logs/DiagnosticReports/OBS-*.ips`.
 
 ## Verification
@@ -68,12 +66,14 @@ config's audio routing, and the install step in a temporary home.
 
 After a `dotfiles pull`:
 
-- Click the control with OBS closed. Check that `status` shows `recording` and
-  that OBS is hidden. Play a sound, speak, then click again. Check for `closed`,
-  a `==== Shutting down` line in the newest OBS log, and no new crash report.
+- Click the control with OBS closed. Check that OBS opens and shows it is
+  recording. Play a sound, speak, then click again. Check that `status` shows
+  `closed`, that the newest OBS log has a `==== Shutting down` line, and that
+  there is no new crash report.
 - Run `ffprobe` on the new file. Check for one HEVC video stream and three AAC
   audio streams, and that track 3 carries the sound.
-- Open OBS by hand, then click the control. Check that a new recording starts.
+- Open OBS by hand, then click the control. Check that OBS quits, and that the
+  next click starts a recording.
 - Connect AirPods as the input during a recording. Check that track 2 follows
   them.
 - Delete the Record Screen shortcut and pull. Check that the Add Shortcut

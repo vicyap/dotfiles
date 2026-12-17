@@ -66,9 +66,9 @@ bash "$helper" install "$config"
 cmp "$config/Record_Screen.json" "$obs/basic/scenes/Record_Screen.json"
 cmp "$config/basic.ini" "$obs/basic/profiles/Record_Screen/basic.ini"
 cmp "$config/recordEncoder.json" "$obs/basic/profiles/Record_Screen/recordEncoder.json"
-expect_user_ini $'[General]\nConfirmOnExit=false\nOther=1\n\n[BasicWindow]\nSysTrayEnabled=true'
+expect_user_ini $'[General]\nConfirmOnExit=false\nOther=1\n\n[BasicWindow]\nSysTrayEnabled=false'
 
 rm "$obs/user.ini"
 bash "$helper" install "$config"
-expect_user_ini $'[General]\nConfirmOnExit=false\n[BasicWindow]\nSysTrayEnabled=true'
-printf '  ok install copies the config and sets OBS app settings\n'
+expect_user_ini $'[General]\nConfirmOnExit=false'
+printf '  ok install copies the config and turns off the exit confirmation\n'
