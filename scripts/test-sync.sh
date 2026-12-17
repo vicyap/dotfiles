@@ -34,9 +34,6 @@ fi
 note "git diff --check (whitespace / conflict markers)"
 git diff --check || status=1
 
-note "Keep Awake input and unavailable-service checks"
-bash "$REPO/scripts/test-keep-awake.sh" || status=1
-
 note "Record Screen input, config, and install checks"
 bash "$REPO/scripts/test-record-screen.sh" || status=1
 

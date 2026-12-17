@@ -1,26 +1,14 @@
-# Timed sleep prevention belongs only to lima.
+# Keep Awake, a Control Center switch for SleepDisabled; lima only.
 { pkgs, ... }:
 let
-  helper = pkgs.writeScript "keep-awake" (builtins.readFile ./keep-awake.sh);
+  install = pkgs.writeScript "keep-awake" (builtins.readFile ./keep-awake.sh);
 in
 {
-  environment.etc."keep-awake/helper".source = helper;
-  environment.etc."keep-awake/toggle.applescript".source = ./keep-awake.applescript;
-
-  launchd.daemons.keep-awake = {
-    command = "${helper} daemon";
-    serviceConfig = {
-      UserName = "victoryap";
-      EnvironmentVariables = {
-        HOME = "/Users/victoryap";
-        PATH = "/usr/bin:/bin:/usr/sbin:/sbin";
-      };
-      RunAtLoad = true;
-      KeepAlive = true;
-      ThrottleInterval = 5;
-      ExitTimeOut = 20;
-      StandardOutPath = "/Users/victoryap/Library/Logs/keep-awake.log";
-      StandardErrorPath = "/Users/victoryap/Library/Logs/keep-awake.log";
+  home-manager.users.victoryap =
+    { lib, ... }:
+    {
+      home.activation.keepAwake = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
+        run ${install} ${./keep-awake} ${pkgs.xcodegen}/bin/xcodegen
+      '';
     };
-  };
 }

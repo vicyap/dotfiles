@@ -20,7 +20,8 @@
   # (home.username comes from the home-manager.users.<name> attribute).
   users.users.victoryap.home = "/Users/victoryap";
 
-  # Lets agents toggle sleep around long-running jobs without a password.
+  # Lets agents (sleepctl) and the Keep Awake switch toggle sleep without a
+  # password.
   security.sudo.extraConfig = ''
     victoryap ALL=(root) NOPASSWD: /usr/bin/pmset
   '';

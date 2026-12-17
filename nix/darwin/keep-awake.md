@@ -1,10 +1,14 @@
 # Keep Awake on lima
 
-Keep Awake prevents system sleep on battery and power for a chosen number of
-minutes. Click again to end the session. Expiration, daemon restart, and reboot
-restore normal sleep by setting `pmset -a disablesleep 0`. Other power settings
-remain as configured. The Control Center label stays **Keep Awake**; confirmations
-show the deadline or that the session stopped.
+Keep Awake is a Control Center switch that turns system sleep off and back on,
+including sleep when the lid closes. On runs `pmset -a disablesleep 1`; Off runs
+`pmset -a disablesleep 0`. There is no timer: sleep stays off, across restarts,
+until the switch is turned off.
+
+The switch shows the `SleepDisabled` setting itself, so it and `sleepctl` share
+one state. `SleepDisabled` is separate from the sleep timers in System Settings,
+and System Settings does not show it. Turning Keep Awake on or off leaves those
+timers as they are, including changes made while it is on.
 
 ## Install
 
@@ -14,70 +18,47 @@ Apply the lima configuration from this repository:
 sudo darwin-rebuild switch --flake path:$HOME/.dotfiles#lima
 ```
 
-The system launchd daemon `org.nixos.keep-awake` runs as `victoryap` and uses lima's
-existing passwordless `pmset` permission. It restores sleep before accepting
-requests, handles requests sequentially, and checks expiration every five seconds.
-The helper refuses requests when the daemon is unavailable. A start request while
-already active fails rather than extending the session.
+The switch builds `nix/darwin/keep-awake/` with Xcode and installs
+**Keep Awake.app** in `~/Applications`. The build signs with the Apple
+Development certificate in the login keychain and reads the team ID from that
+certificate, so the repository holds no team ID. It needs Xcode and the
+certificate. A switch rebuilds only when the app's source changes. A failed
+build prints a warning that names the build log, and the next switch tries
+again.
 
-In Shortcuts, create a shortcut named **Keep Awake** with one **Run AppleScript**
-action containing:
+Open **Control Center → Edit Controls**, find **Keep Awake**, and add the
+switch.
 
-```applescript
-on run {input, parameters}
-    run script POSIX file "/etc/keep-awake/toggle.applescript"
-    return input
-end run
-```
+## How it works
 
-Shortcuts must have **Settings → Advanced → Allow Running Scripts** enabled.
-The prompt accepts a positive whole number of minutes, up to nine digits. Cancel
-leaves the settings unchanged. Errors appear in a dialog.
+- `KeepAwake` is an app with no window or Dock icon. It contains the switch's
+  action, which runs `sudo -n /usr/bin/pmset` through lima's passwordless
+  `pmset` rule. macOS launches the app in the background to perform the action,
+  because the sandboxed control extension cannot run sudo. The app quits 10
+  seconds after launch.
+- `KeepAwakeControl` is the WidgetKit extension that draws the switch. It reads
+  `SleepDisabled` from the IOKit power management root domain.
+- Control Center redraws the switch after each click. A change made with
+  `sleepctl` can show the old state until the switch is next redrawn.
 
-Open **Control Center → Edit Controls → Shortcuts → Run Shortcut**, add the
-control, and choose **Keep Awake**.
-
-## Commands and diagnostics
+## Diagnostics
 
 ```bash
-/etc/keep-awake/helper start 30
-/etc/keep-awake/helper stop
-/etc/keep-awake/helper status
-launchctl print system/org.nixos.keep-awake
-pmset -g
+pmset -g | grep SleepDisabled
+pluginkit -m -v -i com.vicyap.KeepAwake.Control
+cat ~/Library/Caches/keep-awake/build.log
 ```
 
-`status` returns `inactive` or `active` followed by the local deadline. Session
-requests and daemon identity live in
-`~/Library/Application Support/Keep Awake/`, outside the repository. The deadline
-exists only in the daemon's memory. Logs are in `~/Library/Logs/keep-awake.log`.
+Delete `~/Library/Caches/keep-awake/source` to force a rebuild on the next
+switch.
 
 ## Verification
 
-Run `scripts/test-sync.sh` for static shell checks, input validation, and refusal
-when the daemon is unavailable. Compile the AppleScript with `osacompile` and
-evaluate/build `darwinConfigurations.lima.config.system.build.toplevel` for Nix
-validation.
+Static checks run in `scripts/test-sync.sh`. The app has no automated tests;
+check it by hand after changing it:
 
-After activation:
-
-- Start a one-minute session. Check that `status` shows a deadline and `pmset -g`
-  shows `SleepDisabled 1`. Within five seconds after the deadline, check for
-  `inactive` and `SleepDisabled 0`.
-- Start again and click the control a second time. Check for `inactive` and
-  `SleepDisabled 0`. Repeat start/stop clicks.
-- Cancel the minutes prompt and try zero, negative, fractional, and nonnumeric
-  input. Confirm no session starts and errors are shown for invalid input.
-- Send a second start during an active session. Confirm it fails and the
-  deadline remains unchanged.
-- Start a session, then run
-  `sudo launchctl kickstart -k system/org.nixos.keep-awake`. Confirm sleep returns
-  and `status` becomes `inactive` after startup.
-- Close the lid during a session on battery and power, and unplug during a
-  session. Confirm the intended workload continues. After stopping or expiration,
-  confirm normal lid sleep returns.
-- Reboot during an active session. Confirm `inactive` and `SleepDisabled 0` after
-  startup.
-
-`disablesleep` is undocumented. Lid behavior on this hardware and macOS version
-requires the physical checks above before this feature can be considered verified.
+- Turn the switch on. Check that `pmset -g` shows `SleepDisabled 1`.
+- Turn it off. Check for `SleepDisabled 0` and that `pmset -g custom` matches
+  its output from before the switch was turned on.
+- Run `sleepctl off`, then open Control Center and see what the switch shows.
+  Run `sleepctl on` afterward.
