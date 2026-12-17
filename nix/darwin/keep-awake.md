@@ -26,12 +26,12 @@ switch.
 ## Command
 
 ```bash
-keep-awake enable    # turn sleep off
-keep-awake disable   # turn sleep back on
+keep-awake on       # turn sleep off
+keep-awake off      # turn sleep back on
 keep-awake status
 ```
 
-Each prints `enabled` or `disabled`, the resulting state. A usage error exits
+Each prints `on` or `off`, the resulting state. A usage error exits
 with status 2; a failed read or change exits with status 1.
 
 ## How it works
@@ -42,13 +42,14 @@ with status 2; a failed read or change exits with status 1.
   because the sandboxed control extension cannot run sudo. The app quits 10
   seconds after launch.
 - The app's executable is also the command. The `keep-awake` script on PATH
-  runs it with `argv[0]` set to `keep-awake`. After a change, the command asks
-  Control Center to redraw the switch.
+  runs it with `argv[0]` set to `keep-awake`.
 - `KeepAwakeControl` is the WidgetKit extension that draws the switch. It reads
   `SleepDisabled` from the IOKit power management root domain.
-- Control Center redraws the switch after each click and each `keep-awake`
-  change. A change made by running `pmset` directly can show the old state
-  until the switch is next redrawn.
+- Control Center redraws the switch right after each click. After a
+  `keep-awake on` or `off`, the command asks Control Center to redraw the
+  switch, but macOS defers redraws that a process outside Control Center
+  requests, so the switch can show the old state until it next redraws. A
+  change made by running `pmset` directly is not reported at all.
 
 ## Diagnostics
 
@@ -66,11 +67,10 @@ Delete `~/Library/Caches/keep-awake/source` to force a rebuild on the next
 Static checks run in `scripts/test-sync.sh`. The app has no automated tests;
 check it by hand after changing it:
 
-- Turn the switch on. Check that `keep-awake status` prints `enabled` and
+- Turn the switch on. Check that `keep-awake status` prints `on` and
   `pmset -g` shows `SleepDisabled 1`.
-- Turn it off. Check for `disabled`, `SleepDisabled 0`, and that
-  `pmset -g custom` matches its output from before the switch was turned on.
-- Run `keep-awake enable`, then open Control Center and check that the switch
-  is on. Run `keep-awake disable` and check that it is off.
+- Turn it off. Check for `off`, `SleepDisabled 0`, and that `pmset -g custom`
+  matches its output from before the switch was turned on.
+- Run `keep-awake on` and `keep-awake off`, checking `pmset -g` after each.
 - Run `keep-awake` with no arguments and check for the usage message and
   status 2.
