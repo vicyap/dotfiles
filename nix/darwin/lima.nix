@@ -8,6 +8,7 @@
     ./common.nix
     ./keep-awake.nix
     ./record-screen.nix
+    ./shortcuts.nix
   ];
 
   networking.hostName = "lima";

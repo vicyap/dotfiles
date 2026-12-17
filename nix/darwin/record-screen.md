@@ -19,19 +19,15 @@ the collection and profile, so changes made to them in OBS last only until the
 next rebuild. When OBS is running, the switch skips the copy and prints a
 warning, because OBS writes its settings back when it quits.
 
-In Shortcuts, create a shortcut named **Record Screen** with one **Run
-AppleScript** action containing:
-
-```applescript
-on run {input, parameters}
-    run script POSIX file "/etc/record-screen/toggle.applescript"
-    return input
-end run
-```
+The **Record Screen** shortcut is Cherri source in
+`nix/darwin/shortcuts/Record Screen.cherri`. Its one Run AppleScript action runs
+`/etc/record-screen/toggle.applescript`, so rebuilds update the behavior without
+a re-import. When Shortcuts has no shortcut by that name, the switch opens
+Shortcuts' import dialog; click **Add Shortcut**. Shortcuts syncs it over iCloud.
 
 Shortcuts must have **Settings → Advanced → Allow Running Scripts** enabled.
 Open **Control Center → Edit Controls → Shortcuts → Run Shortcut**, add the
-control, and choose **Record Screen**.
+control, and choose **Record Screen**. macOS has no command to add it.
 
 OBS needs Screen & System Audio Recording, Microphone, and Downloads folder
 access. macOS asks the first time each is used.
@@ -84,3 +80,5 @@ After activation:
 - Open OBS by hand, then click the control. Check that a new recording starts.
 - Connect AirPods as the input during a recording. Check that track 2 follows
   them.
+- Delete the Record Screen shortcut and switch. Check that the Add Shortcut
+  dialog opens, and that a second switch opens nothing once it is added.

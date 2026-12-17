@@ -16,6 +16,14 @@
       url = "github:nix-darwin/nix-darwin/nix-darwin-26.05";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    # Compiles the shortcuts in nix/darwin/shortcuts/. Not in nixpkgs; its own
+    # flake is the upstream Nix install. It needs a newer Go than 26.05 has.
+    # Pinned to a release, since main can break the lima build; bump the tag
+    # to upgrade.
+    cherri = {
+      url = "github:electrikmilk/cherri/v2.4.0";
+      inputs.nixpkgs.follows = "nixpkgs-unstable";
+    };
   };
 
   outputs =
@@ -24,6 +32,7 @@
       nixpkgs-unstable,
       home-manager,
       nix-darwin,
+      cherri,
       ...
     }:
     let
@@ -90,6 +99,7 @@
         }:
         nix-darwin.lib.darwinSystem {
           inherit system;
+          specialArgs.cherri = cherri.packages.${system}.cherri;
           modules = [
             hostModule
             home-manager.darwinModules.home-manager

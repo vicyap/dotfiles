@@ -1,0 +1,15 @@
+/*
+Record Screen: toggles an OBS recording of the main display, system audio, and
+mic. The script lives in /etc so rebuilds update it without a re-import; see
+nix/darwin/record-screen.md.
+*/
+#define color red
+#define glyph videoIcon
+#define mac true
+
+#include 'actions/mac'
+
+runAppleScript('on run {input, parameters}
+    run script POSIX file "/etc/record-screen/toggle.applescript"
+    return input
+end run')
