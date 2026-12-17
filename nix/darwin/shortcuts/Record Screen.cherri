@@ -1,5 +1,5 @@
 /*
-Record Screen: toggles an OBS recording of the main display, system audio, and
+Record Screen: starts a new OBS recording of the main display, system audio, and
 mic. The script lives in /etc so dotfiles pull updates it without a re-import;
 see nix/darwin/record-screen.md.
 */

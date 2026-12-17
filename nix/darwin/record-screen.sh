@@ -1,123 +1,81 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-export PATH=/usr/bin:/bin:/usr/sbin:/sbin
+# The Nix build puts ffmpeg and jq first in PATH; the rest are macOS tools.
+export PATH="$PATH:/usr/bin:/bin:/usr/sbin:/sbin"
 obs="$HOME/Library/Application Support/obs-studio"
 collection="$obs/basic/scenes/Record_Screen.json"
 profile="$obs/basic/profiles/Record_Screen"
-name='Record Screen'
-
-fail() {
-    printf '%s\n' "$*" >&2
-    exit 1
-}
 
 obs_running() {
     pgrep -xq -U "$(id -u)" OBS
 }
 
-# Quitting OBS stops and saves its recording. This is OBS's Quit menu item.
-quit_obs() {
-    local attempt
+# Quits any open OBS, which saves its recording, then starts a new recording.
+start() {
+    local uuid tmp
+    # OBS's Quit menu item. OBS must be gone before it can start again.
     osascript -l JavaScript -e 'ObjC.import("AppKit");
 $.NSRunningApplication.runningApplicationsWithBundleIdentifier("com.obsproject.obs-studio").js.forEach((app) => app.terminate);' >/dev/null
-    for ((attempt = 0; attempt < 60; attempt++)); do
-        obs_running || return 0
+    while obs_running; do
         sleep 1
     done
-    fail 'OBS did not quit. Quit it from its Dock icon, then try again.'
-}
-
-main_display_uuid() {
-    osascript -l JavaScript -e 'ObjC.import("ApplicationServices");
-ObjC.castRefToObject($.CFUUIDCreateString(null, $.CGDisplayCreateUUIDFromDisplayID($.CGMainDisplayID()))).js'
-}
-
-# OBS records black without a display ID. OBS rewrites the collection when it
-# quits, so this runs only while it is closed.
-capture_main_display() {
-    local uuid tmp
-    uuid="$(main_display_uuid)" || fail 'Could not find the main display.'
-    tmp="$(mktemp "$collection.XXXXXX")"
-    if ! jq --arg uuid "$uuid" \
-        '(.sources[] | select(.id == "screen_capture") | .settings.display_uuid) = $uuid' \
-        "$collection" >"$tmp"; then
-        rm -f "$tmp"
-        fail 'Could not set the main display in the Record Screen scene.'
-    fi
-    chmod 644 "$tmp"
-    mv "$tmp" "$collection"
-}
-
-# Runs only while OBS is closed.
-start() {
-    # OBS falls back to its last collection and profile when the named ones are missing.
-    [[ -f "$collection" && -f "$profile/basic.ini" ]] \
-        || fail 'Record Screen is not set up in OBS. Run dotfiles pull, then try again.'
-    # With OBS closed, any crash marker is stale. OBS would ask about safe mode
-    # before starting, and the recording would wait on that dialog.
+    # A crash marker would make OBS ask about safe mode before recording.
     rm -f "$obs/.sentinel"/run_*
-    capture_main_display
+    # OBS records black without a display ID. It rewrites the collection when it
+    # quits, so this runs while it is closed.
+    uuid="$(osascript -l JavaScript -e 'ObjC.import("ApplicationServices");
+ObjC.castRefToObject($.CFUUIDCreateString(null, $.CGDisplayCreateUUIDFromDisplayID($.CGMainDisplayID()))).js')"
+    tmp="$(mktemp)"
+    jq --arg uuid "$uuid" '(.sources[] | select(.id == "screen_capture") | .settings.display_uuid) = $uuid' \
+        "$collection" >"$tmp"
+    mv "$tmp" "$collection"
     # Not --minimize-to-tray: OBS 33.0.3 started that way crashes when it quits.
     open -b com.obsproject.obs-studio --args \
-        --collection "$name" --profile "$name" --startrecording
+        --collection 'Record Screen' --profile 'Record Screen' --startrecording
 }
 
-# Sets key=value in [section] of an INI file, adding the section or key when missing.
-set_ini() {
-    local file="$1" section="$2" key="$3" value="$4" tmp
-    touch "$file"
-    tmp="$(mktemp "$file.XXXXXX")"
-    awk -v section="[$section]" -v key="$key" -v line="$key=$value" '
-        $0 == section { inside = 1; print; next }
-        /^\[/ { if (inside && !done) { print line; done = 1 } inside = 0 }
-        inside && index($0, key "=") == 1 { if (!done) print line; done = 1; next }
-        { print }
-        END { if (!done) { if (!inside) print section; print line } }
-    ' "$file" >"$tmp"
-    chmod 644 "$tmp"
-    mv "$tmp" "$file"
+# OBS's Record Screen script runs this in the background when a recording
+# starts. OBS creates the file just after that and closes it when the recording
+# ends, however it ends. Then each audio track is copied beside it, in the
+# track order set in basic.ini. A failure leaves its error in a text file there.
+save_audio() {
+    local video="$1" base="${1%.*}"
+    while [[ ! -e "$video" ]] || lsof -a -c OBS -t -- "$video" >/dev/null 2>&1; do
+        sleep 2
+    done
+    ffmpeg -nostdin -v error -y -i "$video" \
+        -map 0:a:0 -c copy "${base}_mix.m4a" \
+        -map 0:a:1 -c copy "${base}_mic.m4a" \
+        -map 0:a:2 -c copy "${base}_system-audio.m4a" 2>"${base}_audio-error.txt"
+    rm "${base}_audio-error.txt"
 }
 
 # OBS writes its settings back when it quits, so a copy made while it runs
 # would be lost.
 install_config() {
-    local source="$1"
+    local source="$1" ini="$obs/user.ini" tmp
     if obs_running; then
-        printf 'OBS is running, so Record Screen was not updated. Quit OBS and run dotfiles pull again.\n' >&2
+        echo 'OBS is running, so Record Screen was not updated. Quit OBS and run dotfiles pull again.' >&2
         return 0
     fi
     mkdir -p "$obs/basic/scenes" "$profile"
     install -m 644 "$source/Record_Screen.json" "$collection"
     install -m 644 "$source/basic.ini" "$source/recordEncoder.json" "$profile/"
-    # The stop click quits OBS, which would otherwise ask to confirm.
-    set_ini "$obs/user.ini" General ConfirmOnExit false
-}
-
-usage() {
-    fail 'Usage: helper toggle | status | install CONFIG_DIR'
+    # A click quits an open OBS, which would otherwise ask to confirm.
+    touch "$ini"
+    grep -qx '\[General\]' "$ini" || echo '[General]' >>"$ini"
+    tmp="$(mktemp)"
+    awk '!/^ConfirmOnExit=/; $0 == "[General]" { print "ConfirmOnExit=false" }' "$ini" >"$tmp"
+    mv "$tmp" "$ini"
 }
 
 case "${1:-}" in
-    toggle)
-        [[ $# == 1 ]] || usage
-        if obs_running; then
-            quit_obs
-        else
-            start
-        fi
+    start) start ;;
+    save-audio) save_audio "$2" ;;
+    install) install_config "$2" ;;
+    *)
+        echo 'Usage: helper start | save-audio RECORDING | install CONFIG_DIR' >&2
+        exit 1
         ;;
-    status)
-        [[ $# == 1 ]] || usage
-        if obs_running; then
-            echo open
-        else
-            echo closed
-        fi
-        ;;
-    install)
-        [[ $# == 2 && -d "$2" ]] || usage
-        install_config "$2"
-        ;;
-    *) usage ;;
 esac
