@@ -1,0 +1,67 @@
+#!/usr/bin/env -S python3 -I
+"""Run 1Password CLI commands from one long-lived pseudo-terminal session.
+
+1Password scopes a CLI authorization to a terminal session (TTY plus start
+time) and keeps it for 10 minutes of inactivity. Agent shell calls have no TTY,
+so each `op` call asks for approval again. This broker forks once onto a pty
+and runs every queued `op` command from that session, so one approval lasts
+until 10 idle minutes pass.
+
+Usage: op-broker <dir>  (run in the background; queue commands with `opb`)
+
+Requests are JSON argument lists written to <dir>/requests/<id>.json by opb;
+results land in <dir>/responses/<id>.{out,err,rc}. The broker runs only the
+`op` binary, never a shell. Create <dir>/stop to end it.
+"""
+
+import json
+import os
+import pty
+import select
+import subprocess
+import sys
+import time
+
+base = sys.argv[1]
+requests = os.path.join(base, "requests")
+responses = os.path.join(base, "responses")
+for d in (base, requests, responses):
+    os.makedirs(d, mode=0o700, exist_ok=True)
+
+pid, fd = pty.fork()
+if pid == 0:
+    env = {k: v for k, v in os.environ.items() if k != "OP_SERVICE_ACCOUNT_TOKEN"}
+    while not os.path.exists(os.path.join(base, "stop")):
+        for name in sorted(os.listdir(requests)):
+            if not name.endswith(".json"):
+                continue
+            req_id = name[: -len(".json")]
+            path = os.path.join(requests, name)
+            with open(path) as f:
+                args = json.load(f)
+            os.remove(path)
+            out = os.path.join(responses, req_id + ".out")
+            err = os.path.join(responses, req_id + ".err")
+            with open(out, "wb") as o, open(err, "wb") as e:
+                os.chmod(out, 0o600)
+                os.chmod(err, 0o600)
+                rc = subprocess.run(
+                    ["op", *args], stdin=subprocess.DEVNULL, stdout=o, stderr=e, env=env
+                ).returncode
+            tmp = os.path.join(responses, req_id + ".rc.tmp")
+            with open(tmp, "w") as f:
+                f.write(str(rc))
+            os.rename(tmp, os.path.join(responses, req_id + ".rc"))
+        time.sleep(0.2)
+    os._exit(0)
+
+while True:
+    ready, _, _ = select.select([fd], [], [], 1.0)
+    if ready:
+        try:
+            os.read(fd, 4096)
+        except OSError:
+            break
+    done, _ = os.waitpid(pid, os.WNOHANG)
+    if done:
+        break

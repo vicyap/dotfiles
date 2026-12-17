@@ -1,0 +1,39 @@
+#!/usr/bin/env -S python3 -I
+"""Queue one `op` command for op-broker and print its result.
+
+Usage: opb <broker-dir> <op args...>
+Exits with op's exit code. Pass secrets only through --out-file paths, never
+stdout, because stdout is printed.
+"""
+
+import json
+import os
+import sys
+import time
+import uuid
+
+base, args = sys.argv[1], sys.argv[2:]
+req_id = uuid.uuid4().hex
+requests = os.path.join(base, "requests")
+responses = os.path.join(base, "responses")
+tmp = os.path.join(requests, req_id + ".tmp")
+with open(tmp, "w") as f:
+    json.dump(args, f)
+os.rename(tmp, os.path.join(requests, req_id + ".json"))
+
+rc_path = os.path.join(responses, req_id + ".rc")
+deadline = time.time() + 300
+while not os.path.exists(rc_path):
+    if time.time() > deadline:
+        sys.exit("op-broker did not answer within 5 minutes")
+    time.sleep(0.2)
+
+for suffix, stream in ((".out", sys.stdout), (".err", sys.stderr)):
+    path = os.path.join(responses, req_id + suffix)
+    with open(path) as f:
+        stream.write(f.read())
+    os.remove(path)
+with open(rc_path) as f:
+    rc = int(f.read())
+os.remove(rc_path)
+sys.exit(rc)
