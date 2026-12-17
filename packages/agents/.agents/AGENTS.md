@@ -142,6 +142,16 @@ skill at that source, never the installed copy.
 - On macOS, use the Safari MCP (`safari-mcp`, `/usr/bin/safaridriver --mcp`)
   for Safari rendering and compatibility checks. It sees only the tabs it
   creates, not the user's open tabs, so open the URL with `create_tab`.
+- When a CLI on a headless remote needs browser auth (an OAuth login), run
+  `ssh-opener <url>` on that remote: it opens the page in Victor's local
+  browser and reverse-forwards the callback port. Do not hand-build tunnels
+  and `open` the URL locally. If the CLI runs one hop further, on a VM without
+  ssh-opener, capture the URL there with a `BROWSER` script, `ssh -L` the
+  callback port from the middle host to the VM, then run `ssh-opener` on the
+  middle host. Before Victor approves, name the account the login must use.
+- When watching Agentation annotations, call `agentation_watch_annotations`
+  with `batchWindowSeconds: 15` so Victor can annotate several things before
+  any change starts.
 
 - Use Context7 proactively for current library, framework, SDK, API, CLI, or
   cloud service documentation; do not rely on memory for dependency APIs.
