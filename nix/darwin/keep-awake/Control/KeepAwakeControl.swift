@@ -11,7 +11,7 @@ struct KeepAwakeControls: WidgetBundle {
 
 struct KeepAwakeToggle: ControlWidget {
     var body: some ControlWidgetConfiguration {
-        StaticControlConfiguration(kind: "com.vicyap.KeepAwake.Toggle", provider: SleepSettingProvider()) { isOn in
+        StaticControlConfiguration(kind: keepAwakeControlKind, provider: SleepSettingProvider()) { isOn in
             ControlWidgetToggle("Keep Awake", isOn: isOn, action: KeepAwakeIntent()) { isOn in
                 Image(systemName: isOn ? "cup.and.heat.waves.fill" : "cup.and.heat.waves")
             }

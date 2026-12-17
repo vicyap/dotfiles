@@ -2,7 +2,7 @@
 # defaults, Homebrew-managed GUI casks, and the primary user. home-manager
 # (wired in flake.nix) layers the dotfiles home config on top, so a single
 # `darwin-rebuild switch --flake .#lima` activates everything.
-{ pkgs, ... }:
+{ ... }:
 {
   imports = [
     ./common.nix
@@ -21,17 +21,11 @@
   # (home.username comes from the home-manager.users.<name> attribute).
   users.users.victoryap.home = "/Users/victoryap";
 
-  # Lets agents (sleepctl) and the Keep Awake switch toggle sleep without a
-  # password.
+  # Lets Keep Awake, the Control Center switch and the keep-awake CLI, toggle
+  # sleep without a password.
   security.sudo.extraConfig = ''
     victoryap ALL=(root) NOPASSWD: /usr/bin/pmset
   '';
-
-  # `sleepctl off` keeps lima awake with the lid closed; `sleepctl on` restores
-  # normal sleep.
-  environment.systemPackages = [
-    (pkgs.writeScriptBin "sleepctl" (builtins.readFile ./sleepctl.sh))
-  ];
 
   # GUI apps and fonts with no good nixpkgs equivalent on macOS. This is the
   # only cask list: CLI tools come from home-manager, and the Brewfile holds

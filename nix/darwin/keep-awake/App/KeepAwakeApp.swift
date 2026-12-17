@@ -1,7 +1,18 @@
 import AppKit
 import SwiftUI
 
+/// The executable is both the app and the `keep-awake` command. The command on
+/// PATH, from keep-awake.nix, runs this binary with argv[0] set to keep-awake.
 @main
+enum Main {
+    static func main() {
+        if URL(filePath: CommandLine.arguments[0]).lastPathComponent == "keep-awake" {
+            exit(CommandLineTool.run(Array(CommandLine.arguments.dropFirst())))
+        }
+        KeepAwakeApp.main()
+    }
+}
+
 struct KeepAwakeApp: App {
     @NSApplicationDelegateAdaptor private var appDelegate: AppDelegate
 

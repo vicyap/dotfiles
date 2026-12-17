@@ -29,7 +29,7 @@ enum SleepSetting {
     }
 }
 
-enum SleepSettingError: Error, CustomLocalizedStringResourceConvertible {
+enum SleepSettingError: LocalizedError, CustomLocalizedStringResourceConvertible {
     case unreadable
     case unchanged
 
@@ -41,4 +41,6 @@ enum SleepSettingError: Error, CustomLocalizedStringResourceConvertible {
             "Couldn't change the sleep setting. sudo must allow /usr/bin/pmset without a password."
         }
     }
+
+    var errorDescription: String? { String(localized: localizedStringResource) }
 }
