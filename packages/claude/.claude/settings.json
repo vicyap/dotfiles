@@ -116,23 +116,46 @@
       }
     }
   },
+  "sandbox": {
+    "enabled": false
+  },
   "feedbackDrafts": "off",
   "effortLevel": "medium",
   "modelSettings": {
     "claude-fable-5": {
-      "effortLevel": "xhigh"
+      "effortLevel": "xhigh",
+      "autoCompactWindow": "auto"
     },
     "claude-opus-5": {
-      "effortLevel": "medium"
+      "effortLevel": "medium",
+      "autoCompactWindow": "auto"
     },
     "claude-fable-5-1": {
-      "effortLevel": "medium"
+      "effortLevel": "medium",
+      "autoCompactWindow": "auto"
     },
     "claude-opus-5-5": {
-      "effortLevel": "medium"
+      "effortLevel": "xhigh",
+      "autoCompactWindow": "auto"
     },
     "claude-sonnet-5": {
-      "effortLevel": "low"
+      "effortLevel": "low",
+      "autoCompactWindow": "auto"
+    },
+    "claude-fable-5-2": {
+      "autoCompactWindow": "auto"
+    },
+    "claude-sonnet-5-5": {
+      "autoCompactWindow": "auto"
+    },
+    "claude-haiku-5-5": {
+      "autoCompactWindow": "auto"
+    },
+    "claude-opus-4-8": {
+      "autoCompactWindow": "auto"
+    },
+    "claude-opus-4-7": {
+      "autoCompactWindow": "auto"
     }
   },
   "autoCompactWindow": 500000,
@@ -159,7 +182,7 @@
   "switchModelsOnFlag": false,
   "teammateMode": "auto",
   "remoteControlAtStartup": true,
-  "agentPushNotifEnabled": false,
+  "agentPushNotifEnabled": true,
   "useAutoModeDuringPlan": true,
   "voiceEnabled": true
 }
