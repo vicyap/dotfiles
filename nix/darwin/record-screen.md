@@ -42,8 +42,9 @@ access. macOS asks the first time each is used.
   capture leaves out OBS's own windows.
 - A start click with OBS closed removes OBS's crash marker, so OBS skips its
   safe mode question after a crash and records at once.
-- Recordings go to `~/Downloads/YYYY-MM-DD_obs-recording/`, one folder per day,
-  named by start time (`YYYY-MM-DD_hh-mm-ss.mp4`). The video is HEVC at 30 fps.
+- Each recording gets its own folder in `~/Downloads`, named by start time:
+  `obs_YYYY-MM-DD_hh-mm-ss/obs_YYYY-MM-DD_hh-mm-ss.mp4`. The video is HEVC at
+  30 fps.
   Track 1 is the mix, track 2 the microphone, and track 3 system audio.
 - The microphone follows the system default input, so it switches to AirPods
   when they are the input. System audio is captured whichever output plays it.
