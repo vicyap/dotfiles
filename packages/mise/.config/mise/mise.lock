@@ -279,73 +279,73 @@ url = "https://github.com/erlang/otp/releases/download/OTP-29.2/otp_win64_29.2.z
 url_api = "https://api.github.com/repos/erlang/otp/releases/assets/855913212"
 
 [[tools.flyctl]]
-version = "0.5.35"
+version = "0.5.36"
 backend = "aqua:superfly/flyctl"
 
 [tools.flyctl."platforms.linux-arm64"]
-checksum = "sha256:ea930b9ea2e1162c2b246dc3e9c4815c59daadc6e43fe2647391a5457965a81a"
+checksum = "sha256:32f5dbd0556d938a770b0399b7e603f95396edb758cd981261b1671caf0a9379"
 checksum_source = "mise-versions"
-url = "https://github.com/superfly/flyctl/releases/download/v0.5.35/flyctl_0.5.35_Linux_arm64.tar.gz"
-url_api = "https://api.github.com/repos/superfly/flyctl/releases/assets/886722958"
+url = "https://github.com/superfly/flyctl/releases/download/v0.5.36/flyctl_0.5.36_Linux_arm64.tar.gz"
+url_api = "https://api.github.com/repos/superfly/flyctl/releases/assets/892030631"
 
 [tools.flyctl."platforms.linux-arm64-musl"]
-checksum = "sha256:ea930b9ea2e1162c2b246dc3e9c4815c59daadc6e43fe2647391a5457965a81a"
+checksum = "sha256:32f5dbd0556d938a770b0399b7e603f95396edb758cd981261b1671caf0a9379"
 checksum_source = "mise-versions"
-url = "https://github.com/superfly/flyctl/releases/download/v0.5.35/flyctl_0.5.35_Linux_arm64.tar.gz"
-url_api = "https://api.github.com/repos/superfly/flyctl/releases/assets/886722958"
+url = "https://github.com/superfly/flyctl/releases/download/v0.5.36/flyctl_0.5.36_Linux_arm64.tar.gz"
+url_api = "https://api.github.com/repos/superfly/flyctl/releases/assets/892030631"
 
 [tools.flyctl."platforms.linux-x64"]
-checksum = "sha256:7827114d49d24f76ddc1c2cfd41cf84e93c2a3e3c74607aea171efd9cd364992"
+checksum = "sha256:47122bb40fedd1411c38f07d71859664299821609059489a31d8a63ef2871766"
 checksum_source = "mise-versions"
-url = "https://github.com/superfly/flyctl/releases/download/v0.5.35/flyctl_0.5.35_Linux_x86_64.tar.gz"
-url_api = "https://api.github.com/repos/superfly/flyctl/releases/assets/886722967"
+url = "https://github.com/superfly/flyctl/releases/download/v0.5.36/flyctl_0.5.36_Linux_x86_64.tar.gz"
+url_api = "https://api.github.com/repos/superfly/flyctl/releases/assets/892030650"
 
 [tools.flyctl."platforms.linux-x64-baseline"]
-checksum = "sha256:7827114d49d24f76ddc1c2cfd41cf84e93c2a3e3c74607aea171efd9cd364992"
+checksum = "sha256:47122bb40fedd1411c38f07d71859664299821609059489a31d8a63ef2871766"
 checksum_source = "mise-versions"
-url = "https://github.com/superfly/flyctl/releases/download/v0.5.35/flyctl_0.5.35_Linux_x86_64.tar.gz"
-url_api = "https://api.github.com/repos/superfly/flyctl/releases/assets/886722967"
+url = "https://github.com/superfly/flyctl/releases/download/v0.5.36/flyctl_0.5.36_Linux_x86_64.tar.gz"
+url_api = "https://api.github.com/repos/superfly/flyctl/releases/assets/892030650"
 
 [tools.flyctl."platforms.linux-x64-musl"]
-checksum = "sha256:7827114d49d24f76ddc1c2cfd41cf84e93c2a3e3c74607aea171efd9cd364992"
+checksum = "sha256:47122bb40fedd1411c38f07d71859664299821609059489a31d8a63ef2871766"
 checksum_source = "mise-versions"
-url = "https://github.com/superfly/flyctl/releases/download/v0.5.35/flyctl_0.5.35_Linux_x86_64.tar.gz"
-url_api = "https://api.github.com/repos/superfly/flyctl/releases/assets/886722967"
+url = "https://github.com/superfly/flyctl/releases/download/v0.5.36/flyctl_0.5.36_Linux_x86_64.tar.gz"
+url_api = "https://api.github.com/repos/superfly/flyctl/releases/assets/892030650"
 
 [tools.flyctl."platforms.linux-x64-musl-baseline"]
-checksum = "sha256:7827114d49d24f76ddc1c2cfd41cf84e93c2a3e3c74607aea171efd9cd364992"
+checksum = "sha256:47122bb40fedd1411c38f07d71859664299821609059489a31d8a63ef2871766"
 checksum_source = "mise-versions"
-url = "https://github.com/superfly/flyctl/releases/download/v0.5.35/flyctl_0.5.35_Linux_x86_64.tar.gz"
-url_api = "https://api.github.com/repos/superfly/flyctl/releases/assets/886722967"
+url = "https://github.com/superfly/flyctl/releases/download/v0.5.36/flyctl_0.5.36_Linux_x86_64.tar.gz"
+url_api = "https://api.github.com/repos/superfly/flyctl/releases/assets/892030650"
 
 [tools.flyctl."platforms.macos-arm64"]
-checksum = "sha256:38eff604de9b75cd5020b8d33d650ba4773c772af704f10c18a0388ae311728b"
-url = "https://github.com/superfly/flyctl/releases/download/v0.5.35/flyctl_0.5.35_macOS_arm64.tar.gz"
-url_api = "https://api.github.com/repos/superfly/flyctl/releases/assets/886722971"
+checksum = "sha256:bb5975f9bc9d78bd15c48b04afc39cd65c7135ab0eb1de13ddf413a114f03a5c"
+url = "https://github.com/superfly/flyctl/releases/download/v0.5.36/flyctl_0.5.36_macOS_arm64.tar.gz"
+url_api = "https://api.github.com/repos/superfly/flyctl/releases/assets/892030640"
 
 [tools.flyctl."platforms.macos-x64"]
-checksum = "sha256:a1ad8983fabfe190e024094793ed1106b09cde2db8758bfb0a3e04be115bf420"
+checksum = "sha256:85a5872f7868701ab426630ccfeef41810ba6b7b03a28fca4048a4ba52639ae8"
 checksum_source = "mise-versions"
-url = "https://github.com/superfly/flyctl/releases/download/v0.5.35/flyctl_0.5.35_macOS_x86_64.tar.gz"
-url_api = "https://api.github.com/repos/superfly/flyctl/releases/assets/886722968"
+url = "https://github.com/superfly/flyctl/releases/download/v0.5.36/flyctl_0.5.36_macOS_x86_64.tar.gz"
+url_api = "https://api.github.com/repos/superfly/flyctl/releases/assets/892030644"
 
 [tools.flyctl."platforms.macos-x64-baseline"]
-checksum = "sha256:a1ad8983fabfe190e024094793ed1106b09cde2db8758bfb0a3e04be115bf420"
+checksum = "sha256:85a5872f7868701ab426630ccfeef41810ba6b7b03a28fca4048a4ba52639ae8"
 checksum_source = "mise-versions"
-url = "https://github.com/superfly/flyctl/releases/download/v0.5.35/flyctl_0.5.35_macOS_x86_64.tar.gz"
-url_api = "https://api.github.com/repos/superfly/flyctl/releases/assets/886722968"
+url = "https://github.com/superfly/flyctl/releases/download/v0.5.36/flyctl_0.5.36_macOS_x86_64.tar.gz"
+url_api = "https://api.github.com/repos/superfly/flyctl/releases/assets/892030644"
 
 [tools.flyctl."platforms.windows-x64"]
-checksum = "sha256:6ae10ea7ab0a4ca218b13a7eebbf684f1ad285701cb1f91c1b8975fedd317451"
+checksum = "sha256:e4589e49e35262fea6e213ccf555f9b68155e4d45e295effe7030dc76f30399b"
 checksum_source = "mise-versions"
-url = "https://github.com/superfly/flyctl/releases/download/v0.5.35/flyctl_0.5.35_Windows_x86_64.zip"
-url_api = "https://api.github.com/repos/superfly/flyctl/releases/assets/886723295"
+url = "https://github.com/superfly/flyctl/releases/download/v0.5.36/flyctl_0.5.36_Windows_x86_64.zip"
+url_api = "https://api.github.com/repos/superfly/flyctl/releases/assets/892031004"
 
 [tools.flyctl."platforms.windows-x64-baseline"]
-checksum = "sha256:6ae10ea7ab0a4ca218b13a7eebbf684f1ad285701cb1f91c1b8975fedd317451"
+checksum = "sha256:e4589e49e35262fea6e213ccf555f9b68155e4d45e295effe7030dc76f30399b"
 checksum_source = "mise-versions"
-url = "https://github.com/superfly/flyctl/releases/download/v0.5.35/flyctl_0.5.35_Windows_x86_64.zip"
-url_api = "https://api.github.com/repos/superfly/flyctl/releases/assets/886723295"
+url = "https://github.com/superfly/flyctl/releases/download/v0.5.36/flyctl_0.5.36_Windows_x86_64.zip"
+url_api = "https://api.github.com/repos/superfly/flyctl/releases/assets/892031004"
 
 [[tools.gcloud]]
 version = "596.0.0"
@@ -504,52 +504,52 @@ version = "6.1.0"
 backend = "npm:typescript-language-server"
 
 [[tools.op]]
-version = "2.43.0"
+version = "2.44.0"
 backend = "vfox:op"
 
 [tools.op."platforms.linux-arm64"]
-checksum = "sha256:1c346b87679da8e9457a0a2895501c5a3b9289f00f3bfdfdfdffd485eddf9857"
-url = "https://cache.agilebits.com/dist/1P/op2/pkg/v2.43.0/op_linux_arm64_v2.43.0.zip"
+checksum = "sha256:8f16080e2a947bdc41b50c1169eb02c1b8a2aacda5a326ffbc67cc3833182c4a"
+url = "https://cache.agilebits.com/dist/1P/op2/pkg/v2.44.0/op_linux_arm64_v2.44.0.zip"
 
 [tools.op."platforms.linux-arm64-musl"]
-checksum = "sha256:1c346b87679da8e9457a0a2895501c5a3b9289f00f3bfdfdfdffd485eddf9857"
-url = "https://cache.agilebits.com/dist/1P/op2/pkg/v2.43.0/op_linux_arm64_v2.43.0.zip"
+checksum = "sha256:8f16080e2a947bdc41b50c1169eb02c1b8a2aacda5a326ffbc67cc3833182c4a"
+url = "https://cache.agilebits.com/dist/1P/op2/pkg/v2.44.0/op_linux_arm64_v2.44.0.zip"
 
 [tools.op."platforms.linux-x64"]
-checksum = "sha256:bf8618bc435d44f024459f31c7e6c55f7497dcc4f05caf0168c59edd1facc751"
-url = "https://cache.agilebits.com/dist/1P/op2/pkg/v2.43.0/op_linux_amd64_v2.43.0.zip"
+checksum = "sha256:1a4ee124f17d306bb280916be7cb51b0ff897944f776f2110d2d19b05b54824c"
+url = "https://cache.agilebits.com/dist/1P/op2/pkg/v2.44.0/op_linux_amd64_v2.44.0.zip"
 
 [tools.op."platforms.linux-x64-baseline"]
-checksum = "sha256:bf8618bc435d44f024459f31c7e6c55f7497dcc4f05caf0168c59edd1facc751"
-url = "https://cache.agilebits.com/dist/1P/op2/pkg/v2.43.0/op_linux_amd64_v2.43.0.zip"
+checksum = "sha256:1a4ee124f17d306bb280916be7cb51b0ff897944f776f2110d2d19b05b54824c"
+url = "https://cache.agilebits.com/dist/1P/op2/pkg/v2.44.0/op_linux_amd64_v2.44.0.zip"
 
 [tools.op."platforms.linux-x64-musl"]
-checksum = "sha256:bf8618bc435d44f024459f31c7e6c55f7497dcc4f05caf0168c59edd1facc751"
-url = "https://cache.agilebits.com/dist/1P/op2/pkg/v2.43.0/op_linux_amd64_v2.43.0.zip"
+checksum = "sha256:1a4ee124f17d306bb280916be7cb51b0ff897944f776f2110d2d19b05b54824c"
+url = "https://cache.agilebits.com/dist/1P/op2/pkg/v2.44.0/op_linux_amd64_v2.44.0.zip"
 
 [tools.op."platforms.linux-x64-musl-baseline"]
-checksum = "sha256:bf8618bc435d44f024459f31c7e6c55f7497dcc4f05caf0168c59edd1facc751"
-url = "https://cache.agilebits.com/dist/1P/op2/pkg/v2.43.0/op_linux_amd64_v2.43.0.zip"
+checksum = "sha256:1a4ee124f17d306bb280916be7cb51b0ff897944f776f2110d2d19b05b54824c"
+url = "https://cache.agilebits.com/dist/1P/op2/pkg/v2.44.0/op_linux_amd64_v2.44.0.zip"
 
 [tools.op."platforms.macos-arm64"]
-checksum = "sha256:daa3d58fd20852a40607c1f0f7b4e1cc982c266e0894568d7ac3fdc8e70b9a3e"
-url = "https://cache.agilebits.com/dist/1P/op2/pkg/v2.43.0/op_darwin_arm64_v2.43.0.zip"
+checksum = "sha256:b15f25d35c8738532ea9e3cc3fbdc53d69540e4bd7b54d2074fd561451a25f59"
+url = "https://cache.agilebits.com/dist/1P/op2/pkg/v2.44.0/op_darwin_arm64_v2.44.0.zip"
 
 [tools.op."platforms.macos-x64"]
-checksum = "sha256:6ca833956fc1a7f87e957f94285557205f97e0cd741bc0bd8e3cc9e60f24ea7e"
-url = "https://cache.agilebits.com/dist/1P/op2/pkg/v2.43.0/op_darwin_amd64_v2.43.0.zip"
+checksum = "sha256:a73a0a149320d5f8c46476518bcdd1e254e2aaf8328554988bb62ff359c19dea"
+url = "https://cache.agilebits.com/dist/1P/op2/pkg/v2.44.0/op_darwin_amd64_v2.44.0.zip"
 
 [tools.op."platforms.macos-x64-baseline"]
-checksum = "sha256:6ca833956fc1a7f87e957f94285557205f97e0cd741bc0bd8e3cc9e60f24ea7e"
-url = "https://cache.agilebits.com/dist/1P/op2/pkg/v2.43.0/op_darwin_amd64_v2.43.0.zip"
+checksum = "sha256:a73a0a149320d5f8c46476518bcdd1e254e2aaf8328554988bb62ff359c19dea"
+url = "https://cache.agilebits.com/dist/1P/op2/pkg/v2.44.0/op_darwin_amd64_v2.44.0.zip"
 
 [tools.op."platforms.windows-x64"]
-checksum = "sha256:f78e23d281b818f10420cc8380a0e8991f51e746f8e06e1f992ef9b296abc12b"
-url = "https://cache.agilebits.com/dist/1P/op2/pkg/v2.43.0/op_windows_amd64_v2.43.0.zip"
+checksum = "sha256:cde9dc31e5f0807b1190b852f6c3a82856d2fdbc439637440dc4883c8a598aa3"
+url = "https://cache.agilebits.com/dist/1P/op2/pkg/v2.44.0/op_windows_amd64_v2.44.0.zip"
 
 [tools.op."platforms.windows-x64-baseline"]
-checksum = "sha256:f78e23d281b818f10420cc8380a0e8991f51e746f8e06e1f992ef9b296abc12b"
-url = "https://cache.agilebits.com/dist/1P/op2/pkg/v2.43.0/op_windows_amd64_v2.43.0.zip"
+checksum = "sha256:cde9dc31e5f0807b1190b852f6c3a82856d2fdbc439637440dc4883c8a598aa3"
+url = "https://cache.agilebits.com/dist/1P/op2/pkg/v2.44.0/op_windows_amd64_v2.44.0.zip"
 
 [[tools."pipx:pyright"]]
 version = "1.1.414"
@@ -684,71 +684,71 @@ url = "https://github.com/stripe/stripe-cli/releases/download/v1.56.4/stripe_1.5
 url_api = "https://api.github.com/repos/stripe/stripe-cli/releases/assets/882233485"
 
 [[tools.uv]]
-version = "0.13.15"
+version = "0.13.16"
 backend = "aqua:astral-sh/uv"
 
 [tools.uv."platforms.linux-arm64"]
-checksum = "sha256:9c7ffc5ef480251577f6388ef1c09b5d717a61df5b23bdbd03ebf63ee9102767"
-url = "https://github.com/astral-sh/uv/releases/download/0.13.15/uv-aarch64-unknown-linux-gnu.tar.gz"
-url_api = "https://api.github.com/repos/astral-sh/uv/releases/assets/869648134"
+checksum = "sha256:749fd234af76f25cbcce0d2d2e9be86e3c0d66fbfe41d8154f29f29b9face1fe"
+url = "https://github.com/astral-sh/uv/releases/download/0.13.16/uv-aarch64-unknown-linux-gnu.tar.gz"
+url_api = "https://api.github.com/repos/astral-sh/uv/releases/assets/888527496"
 provenance = "github-attestations"
 
 [tools.uv."platforms.linux-arm64-musl"]
-checksum = "sha256:eab6756903bfbaf27015064efa62cf673666824af90cae099f5ba309005fd133"
-url = "https://github.com/astral-sh/uv/releases/download/0.13.15/uv-aarch64-unknown-linux-musl.tar.gz"
-url_api = "https://api.github.com/repos/astral-sh/uv/releases/assets/869648154"
+checksum = "sha256:c77507dc9736990c165d85d770dd71429145adbca18e26e08a0576d095521511"
+url = "https://github.com/astral-sh/uv/releases/download/0.13.16/uv-aarch64-unknown-linux-musl.tar.gz"
+url_api = "https://api.github.com/repos/astral-sh/uv/releases/assets/888527511"
 provenance = "github-attestations"
 
 [tools.uv."platforms.linux-x64"]
-checksum = "sha256:0bfe1e1319fcf977189b2cae1e39de6525f9412714a580b5c6d209d03e7dceab"
-url = "https://github.com/astral-sh/uv/releases/download/0.13.15/uv-x86_64-unknown-linux-gnu.tar.gz"
-url_api = "https://api.github.com/repos/astral-sh/uv/releases/assets/869648597"
+checksum = "sha256:26978cb79bfc8ce241cbe9d991003bd83a261c4e585d54c8a02901ee4783f806"
+url = "https://github.com/astral-sh/uv/releases/download/0.13.16/uv-x86_64-unknown-linux-gnu.tar.gz"
+url_api = "https://api.github.com/repos/astral-sh/uv/releases/assets/888527844"
 provenance = "github-attestations"
 
 [tools.uv."platforms.linux-x64-baseline"]
-checksum = "sha256:0bfe1e1319fcf977189b2cae1e39de6525f9412714a580b5c6d209d03e7dceab"
-url = "https://github.com/astral-sh/uv/releases/download/0.13.15/uv-x86_64-unknown-linux-gnu.tar.gz"
-url_api = "https://api.github.com/repos/astral-sh/uv/releases/assets/869648597"
+checksum = "sha256:26978cb79bfc8ce241cbe9d991003bd83a261c4e585d54c8a02901ee4783f806"
+url = "https://github.com/astral-sh/uv/releases/download/0.13.16/uv-x86_64-unknown-linux-gnu.tar.gz"
+url_api = "https://api.github.com/repos/astral-sh/uv/releases/assets/888527844"
 provenance = "github-attestations"
 
 [tools.uv."platforms.linux-x64-musl"]
-checksum = "sha256:9312d81a64fc84137f4dadcd7159dbe5d646abb5d1d409a7f3c5a3ba2f6eed3b"
-url = "https://github.com/astral-sh/uv/releases/download/0.13.15/uv-x86_64-unknown-linux-musl.tar.gz"
-url_api = "https://api.github.com/repos/astral-sh/uv/releases/assets/869648617"
+checksum = "sha256:c8fea3319e17287db480499fc84d24047001f5d556415e119101efefa16b1121"
+url = "https://github.com/astral-sh/uv/releases/download/0.13.16/uv-x86_64-unknown-linux-musl.tar.gz"
+url_api = "https://api.github.com/repos/astral-sh/uv/releases/assets/888527889"
 provenance = "github-attestations"
 
 [tools.uv."platforms.linux-x64-musl-baseline"]
-checksum = "sha256:9312d81a64fc84137f4dadcd7159dbe5d646abb5d1d409a7f3c5a3ba2f6eed3b"
-url = "https://github.com/astral-sh/uv/releases/download/0.13.15/uv-x86_64-unknown-linux-musl.tar.gz"
-url_api = "https://api.github.com/repos/astral-sh/uv/releases/assets/869648617"
+checksum = "sha256:c8fea3319e17287db480499fc84d24047001f5d556415e119101efefa16b1121"
+url = "https://github.com/astral-sh/uv/releases/download/0.13.16/uv-x86_64-unknown-linux-musl.tar.gz"
+url_api = "https://api.github.com/repos/astral-sh/uv/releases/assets/888527889"
 provenance = "github-attestations"
 
 [tools.uv."platforms.macos-arm64"]
-checksum = "sha256:fd5de59c5e2bb987ee79ecfc4176973a0ad0befa8a8833e2dbf09a17678a6c21"
-url = "https://github.com/astral-sh/uv/releases/download/0.13.15/uv-aarch64-apple-darwin.tar.gz"
-url_api = "https://api.github.com/repos/astral-sh/uv/releases/assets/869648064"
+checksum = "sha256:6705a3fdf9d789910aeb02bcd0b5aa865c62e7a524c5ef997599f263d98ec94c"
+url = "https://github.com/astral-sh/uv/releases/download/0.13.16/uv-aarch64-apple-darwin.tar.gz"
+url_api = "https://api.github.com/repos/astral-sh/uv/releases/assets/888527435"
 provenance = "github-attestations"
 
 [tools.uv."platforms.macos-x64"]
-checksum = "sha256:75e3ab5a3697d6dcc63c1a164d22e1737b7f3d14f81ee0a139eae6727f95def5"
-url = "https://github.com/astral-sh/uv/releases/download/0.13.15/uv-x86_64-apple-darwin.tar.gz"
-url_api = "https://api.github.com/repos/astral-sh/uv/releases/assets/869648527"
+checksum = "sha256:e76e05d64074f93886ea529d35cbadea6e416761c901912ccf2e921529b51ef2"
+url = "https://github.com/astral-sh/uv/releases/download/0.13.16/uv-x86_64-apple-darwin.tar.gz"
+url_api = "https://api.github.com/repos/astral-sh/uv/releases/assets/888527807"
 provenance = "github-attestations"
 
 [tools.uv."platforms.macos-x64-baseline"]
-checksum = "sha256:75e3ab5a3697d6dcc63c1a164d22e1737b7f3d14f81ee0a139eae6727f95def5"
-url = "https://github.com/astral-sh/uv/releases/download/0.13.15/uv-x86_64-apple-darwin.tar.gz"
-url_api = "https://api.github.com/repos/astral-sh/uv/releases/assets/869648527"
+checksum = "sha256:e76e05d64074f93886ea529d35cbadea6e416761c901912ccf2e921529b51ef2"
+url = "https://github.com/astral-sh/uv/releases/download/0.13.16/uv-x86_64-apple-darwin.tar.gz"
+url_api = "https://api.github.com/repos/astral-sh/uv/releases/assets/888527807"
 provenance = "github-attestations"
 
 [tools.uv."platforms.windows-x64"]
-checksum = "sha256:acd56d3aa1f34368c52f7f5d3230abdf3e17f43247c396c0096821f5219b5c6c"
-url = "https://github.com/astral-sh/uv/releases/download/0.13.15/uv-x86_64-pc-windows-msvc.zip"
-url_api = "https://api.github.com/repos/astral-sh/uv/releases/assets/869648563"
+checksum = "sha256:340717c4fb84fe07e4ffe8fa44c2108626992f7a0c8607dfe780ff7cb915c351"
+url = "https://github.com/astral-sh/uv/releases/download/0.13.16/uv-x86_64-pc-windows-msvc.zip"
+url_api = "https://api.github.com/repos/astral-sh/uv/releases/assets/888527828"
 provenance = "github-attestations"
 
 [tools.uv."platforms.windows-x64-baseline"]
-checksum = "sha256:acd56d3aa1f34368c52f7f5d3230abdf3e17f43247c396c0096821f5219b5c6c"
-url = "https://github.com/astral-sh/uv/releases/download/0.13.15/uv-x86_64-pc-windows-msvc.zip"
-url_api = "https://api.github.com/repos/astral-sh/uv/releases/assets/869648563"
+checksum = "sha256:340717c4fb84fe07e4ffe8fa44c2108626992f7a0c8607dfe780ff7cb915c351"
+url = "https://github.com/astral-sh/uv/releases/download/0.13.16/uv-x86_64-pc-windows-msvc.zip"
+url_api = "https://api.github.com/repos/astral-sh/uv/releases/assets/888527828"
 provenance = "github-attestations"
