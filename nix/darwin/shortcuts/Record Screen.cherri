@@ -1,7 +1,7 @@
 /*
 Record Screen: toggles an OBS recording of the main display, system audio, and
-mic. The script lives in /etc so rebuilds update it without a re-import; see
-nix/darwin/record-screen.md.
+mic. The script lives in /etc so dotfiles pull updates it without a re-import;
+see nix/darwin/record-screen.md.
 */
 #define color red
 #define glyph videoIcon

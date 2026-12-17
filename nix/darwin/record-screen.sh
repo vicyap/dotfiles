@@ -76,7 +76,7 @@ start() {
     local before log attempt
     # OBS falls back to its last collection and profile when the named ones are missing.
     [[ -f "$collection" && -f "$profile/basic.ini" ]] \
-        || fail 'Record Screen is not set up in OBS. Run darwin-rebuild switch, then try again.'
+        || fail 'Record Screen is not set up in OBS. Run dotfiles pull, then try again.'
     quit_obs
     # With OBS closed, any crash marker is stale. OBS would ask about safe mode
     # before starting, and the recording would wait on that dialog.
@@ -119,7 +119,7 @@ set_ini() {
 install_config() {
     local source="$1"
     if obs_running; then
-        printf 'OBS is running, so Record Screen was not updated. Quit OBS and run darwin-rebuild switch again.\n' >&2
+        printf 'OBS is running, so Record Screen was not updated. Quit OBS and run dotfiles pull again.\n' >&2
         return 0
     fi
     mkdir -p "$obs/basic/scenes" "$profile"

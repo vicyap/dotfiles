@@ -7,8 +7,8 @@ in
   environment.etc."record-screen/helper".source = helper;
   environment.etc."record-screen/toggle.applescript".source = ./record-screen.applescript;
 
-  # Every switch replaces the Record Screen collection and profile in OBS, so
-  # changes made to them in OBS last only until the next rebuild.
+  # Every dotfiles pull replaces the Record Screen collection and profile in
+  # OBS, so changes made to them in OBS last only until the next pull.
   home-manager.users.victoryap =
     { lib, ... }:
     {

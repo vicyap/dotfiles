@@ -6,23 +6,18 @@ Control Center label stays **Record Screen**; a dialog appears only on errors.
 
 ## Install
 
-Apply the lima configuration from this repository:
-
-```bash
-sudo darwin-rebuild switch --flake path:$HOME/.dotfiles#lima
-```
-
-The switch installs OBS with Homebrew and copies the **Record Screen** scene
-collection and profile from `nix/darwin/record-screen/` into OBS. It also turns
-off OBS's exit confirmation and turns on its menu bar icon. Each switch replaces
-the collection and profile, so changes made to them in OBS last only until the
-next rebuild. When OBS is running, the switch skips the copy and prints a
-warning, because OBS writes its settings back when it quits.
+Apply it with `dotfiles pull`, with OBS closed. The pull installs OBS with
+Homebrew and copies the **Record Screen** scene collection and profile from
+`nix/darwin/record-screen/` into OBS. It also turns off OBS's exit
+confirmation and turns on its menu bar icon. Each pull replaces the collection
+and profile, so changes made to them in OBS last only until the next pull. When
+OBS is running, the pull skips the copy and prints a warning, because OBS writes
+its settings back when it quits.
 
 The **Record Screen** shortcut is Cherri source in
 `nix/darwin/shortcuts/Record Screen.cherri`. Its one Run AppleScript action runs
-`/etc/record-screen/toggle.applescript`, so rebuilds update the behavior without
-a re-import. When Shortcuts has no shortcut by that name, the switch opens
+`/etc/record-screen/toggle.applescript`, so a pull updates the behavior without
+a re-import. When Shortcuts has no shortcut by that name, the pull opens
 Shortcuts' import dialog; click **Add Shortcut**. Shortcuts syncs it over iCloud.
 
 Shortcuts must have **Settings → Advanced → Allow Running Scripts** enabled.
@@ -71,7 +66,7 @@ each time it quits.
 Run `scripts/test-sync.sh` for static shell checks, usage errors, the tracked
 config's audio routing, and the install step in a temporary home.
 
-After activation:
+After a `dotfiles pull`:
 
 - Click the control with OBS closed. Check that `status` shows `recording` and
   that OBS is hidden. Play a sound, speak, then click again. Check for `closed`,
@@ -81,5 +76,5 @@ After activation:
 - Open OBS by hand, then click the control. Check that a new recording starts.
 - Connect AirPods as the input during a recording. Check that track 2 follows
   them.
-- Delete the Record Screen shortcut and switch. Check that the Add Shortcut
-  dialog opens, and that a second switch opens nothing once it is added.
+- Delete the Record Screen shortcut and pull. Check that the Add Shortcut
+  dialog opens, and that a second pull opens nothing once it is added.

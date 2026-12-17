@@ -3,7 +3,7 @@
 # none by that name. Shortcuts asks before every import, so this compiles and
 # signs the shortcut with Cherri and opens its Add Shortcut dialog. A shortcut
 # that is already there is left alone, even when its source changed. A failure
-# warns instead of failing activation; the next switch tries again.
+# warns instead of failing activation; the next dotfiles pull tries again.
 set -euo pipefail
 
 export PATH=/usr/bin:/bin:/usr/sbin:/sbin
