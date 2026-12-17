@@ -106,7 +106,8 @@
         command -v mise &>/dev/null && eval "$(mise activate zsh)"
 
         # Shared shell functions (compress, image/video, ssh forwards, try, the
-        # eza `ls` wrapper, ccc, ff) — baked from packages/shell/.functions.
+        # eza `ls` wrapper, ccc, ff, the upgrade reminder) — baked from
+        # packages/shell/.functions.
         ${builtins.readFile ../../../packages/shell/.functions}
       '')
 

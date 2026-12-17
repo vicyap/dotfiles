@@ -98,6 +98,8 @@ dotfiles cd       # cd into the dotfiles repo
 dotfiles help     # all subcommands
 ```
 
+New shells print `tip: run dotfiles upgrade` once the last upgrade is two weeks old.
+
 For a fresh machine, run `./install.sh` after cloning, or pipe it from curl.
 
 ## Secrets

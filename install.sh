@@ -671,6 +671,10 @@ refresh_upstream() {
     setup_claude_plugins
     setup_claude_mcp_servers
     echo
+
+    # When this upgrade finished, for the shell's reminder in packages/shell/.functions.
+    local state_dir="${XDG_STATE_HOME:-$HOME/.local/state}/dotfiles"
+    mkdir -p "$state_dir" && date +%s >"$state_dir/last-upgrade"
 }
 
 main() {
