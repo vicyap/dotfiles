@@ -135,7 +135,7 @@
       "autoCompactWindow": "auto"
     },
     "claude-opus-5-5": {
-      "effortLevel": "xhigh",
+      "effortLevel": "medium",
       "autoCompactWindow": "auto"
     },
     "claude-sonnet-5": {
