@@ -51,6 +51,8 @@ fi
 mkdir -p "$HOME/Applications"
 rm -rf "$app"
 ditto "$cache/DerivedData/Build/Products/Release/Keep Awake.app" "$app"
+# ditto keeps the build's bundle date, which icon caches use to notice a new icon.
+touch "$app"
 /System/Library/Frameworks/CoreServices.framework/Frameworks/LaunchServices.framework/Support/lsregister -f "$app"
 pluginkit -a "$app/Contents/PlugIns/KeepAwakeControl.appex"
 printf '%s\n' "$source_dir" >"$cache/source"
