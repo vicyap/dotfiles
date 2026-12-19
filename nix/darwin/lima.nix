@@ -47,8 +47,7 @@
   };
 
   # macOS defaults: a conservative, developer-friendly starting set — tune
-  # freely. Appearance is intentionally left unmanaged (the light/dark switcher
-  # owns it).
+  # freely. Appearance is intentionally left unmanaged.
   system.defaults = {
     dock = {
       autohide = true;

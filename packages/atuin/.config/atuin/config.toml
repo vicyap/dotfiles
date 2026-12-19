@@ -8,7 +8,7 @@ dialect = "us"
 auto_sync = true
 update_check = false
 
-# Theme follows terminal background (matches the light/dark switcher).
+# Theme follows terminal background.
 style = "auto"
 
 # Full-screen TUI on Ctrl+R.

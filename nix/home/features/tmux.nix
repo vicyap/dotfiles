@@ -5,9 +5,6 @@
 # Runtime state is NOT managed by Nix: resurrect/continuum save trees under
 # ~/.tmux/resurrect/ are left untouched, and the tmux-status Go binary is still
 # built by the mise `setup:tmux-status` task into ~/.local/bin/tmux-status.
-#
-# The theme files (~/.tmux/themes/{dark,light}.conf) are placed read-only so the
-# `light`/`dark` switcher's `tmux source-file ~/.tmux/themes/${mode}.conf` works.
 { pkgs, ... }:
 {
   programs.tmux = {
@@ -105,11 +102,22 @@
       set -g monitor-activity on
       set -g visual-activity off
 
-      # Theme (colors, status bar) -- switched live by `dark`/`light`
-      source-file ~/.tmux/themes/dark.conf
+      # Theme: Catppuccin Mocha
+      set -g mode-style 'fg=#89b4fa,bg=#45475a'
+      set -g message-style 'fg=#89b4fa,bg=#45475a'
+      set -g message-command-style 'fg=#89b4fa,bg=#45475a'
+      set -g pane-border-style 'fg=#45475a'
+      set -g pane-active-border-style 'fg=#89b4fa'
+      set -g status-style 'bg=default,fg=#cdd6f4'
+      # Left: prefix indicator + session name + zoom flag
+      set -g status-left '#{?client_prefix,#[fg=#f9e2af][C-a] ,#[fg=#89b4fa][#S] }#{?window_zoomed_flag,#[fg=#f9e2af][Z] ,}'
+      set -g window-status-format '#[fg=#6c7086] #I:#W '
+      set -g window-status-current-format '#[fg=#cdd6f4,bold] #I:#W '
+      set -g window-status-separator ""
+      set -g window-status-activity-style 'italics'
 
       # continuum autosaves by prepending its save script to status-right, so
-      # it loads last; the themes must not set status-right.
+      # it loads last.
       set -g status-right '#(~/.local/bin/tmux-status)'
       set -g @continuum-restore 'on'
       set -g @continuum-save-interval '5'
@@ -119,10 +127,4 @@
       source -q ~/.tmux.conf.local
     '';
   };
-
-  # Read-only theme files for the live switcher; never mutated at runtime.
-  home.file.".tmux/themes/dark.conf".source =
-    ../../../packages/tmux/.tmux/themes/dark.conf;
-  home.file.".tmux/themes/light.conf".source =
-    ../../../packages/tmux/.tmux/themes/light.conf;
 }

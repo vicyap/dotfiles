@@ -5,9 +5,9 @@
 #
 # Aliases, PATH, and session variables are shared with bash and live in
 # shell.nix. The shell functions stay as readable shell in
-# packages/shell/.functions, and the two zsh-only helpers (theme.zsh,
-# alias-suggest.zsh) in packages/zsh; they are baked into the generated rc via
-# readFile, so editing them takes effect on the next home-manager switch.
+# packages/shell/.functions, and the zsh-only alias-suggest.zsh helper in
+# packages/zsh; they are baked into the generated rc via readFile, so editing
+# them takes effect on the next home-manager switch.
 {
   config,
   lib,
@@ -113,11 +113,7 @@
 
       # --- late: after compinit, plugins, and tool integrations -----------
       (lib.mkAfter ''
-        # Theme switcher (light/dark) + startup theme env from ~/.theme-mode.
-        # After fzf integration so the FZF_DEFAULT_OPTS set here wins.
-        ${builtins.readFile ../../../packages/zsh/.zsh/theme.zsh}
-
-        # fzf-tab styling (Catppuccin Mocha; not theme-switched) + cd preview
+        # fzf-tab styling (Catppuccin Mocha) + cd preview
         zstyle ':fzf-tab:*' fzf-flags --color=fg:-1,bg:-1,hl:#f5c2e7,fg+:-1,bg+:#313244,hl+:#f5c2e7
         zstyle ':fzf-tab:complete:cd:*' fzf-preview 'eza -1 --color=always --icons $realpath'
 

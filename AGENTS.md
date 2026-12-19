@@ -12,7 +12,7 @@ Personal dotfiles repo. An installer (`install.sh`) applies config two ways: sym
 
 ## Philosophy: Omakase Dotfiles
 
-This repo is curated, not configurable. Choices are intentional and integrated — modern CLI replacements (`rg`/`fd`/`bat`/`eza`/`dust`/`procs`/`sd` over classic equivalents), TUIs (`lazygit`/`lazydocker`/`atuin`/`fastfetch`), Catppuccin Mocha theming with a `light`/`dark` switcher applied across ghostty, bat, fzf, tmux, and claude. On Linux, `fd` may be a shell alias to `fdfind`; use `fdfind` if `fd` is unavailable in a non-interactive shell. See [`CHEATSHEET.md`](./CHEATSHEET.md) for the full toolkit and the README's Philosophy section for the rationale.
+This repo is curated, not configurable. Choices are intentional and integrated — modern CLI replacements (`rg`/`fd`/`bat`/`eza`/`dust`/`procs`/`sd` over classic equivalents), TUIs (`lazygit`/`lazydocker`/`atuin`/`fastfetch`), Catppuccin Mocha theming across ghostty, bat, tmux, and lazygit. On Linux, `fd` may be a shell alias to `fdfind`; use `fdfind` if `fd` is unavailable in a non-interactive shell. See [`CHEATSHEET.md`](./CHEATSHEET.md) for the full toolkit and the README's Philosophy section for the rationale.
 
 When proposing changes, prefer cohesion with the existing curation over adding net-new options. Don't silently swap a chosen tool for an alternative ("rg is fine, but ag…"); discuss the trade and let the user decide. Don't propose tools that the repo already manages via `mise`/Brewfile/`packages.txt`. Match the existing aesthetic (Catppuccin, bracketed starship modules, vim-mode tmux) when adding configs.
 
@@ -60,7 +60,7 @@ Edit the tracked source, never the deployed copy. For a symlinked package that i
 
 ### Nix Home-Manager
 
-`nix/home/` declares the shells and core programs, one feature file per program under `nix/home/features/`, plus the CLI tool set (`packages.nix`), activated by `home-manager switch` during `converge`. Aliases, PATH, and session variables shared by zsh and bash are in `shell.nix`. Several features keep their content under `packages/<pkg>/` and read it at build time (shell functions, starship, atuin, bat and tmux themes) or link it live (vim, lazygit, fastfetch); a build-time file takes effect on the next `dotfiles pull`. `nix/darwin/` holds macOS system settings (`system.defaults` + GUI casks) applied via nix-darwin. Home Manager activation is generic by OS/arch (`ubuntu-<system>`, `macos-<system>`), with a host-specific Darwin config when one exists.
+`nix/home/` declares the shells and core programs, one feature file per program under `nix/home/features/`, plus the CLI tool set (`packages.nix`), activated by `home-manager switch` during `converge`. Aliases, PATH, and session variables shared by zsh and bash are in `shell.nix`. Several features keep their content under `packages/<pkg>/` and read it at build time (shell functions, starship, atuin, the bat theme) or link it live (vim, lazygit, fastfetch); a build-time file takes effect on the next `dotfiles pull`. `nix/darwin/` holds macOS system settings (`system.defaults` + GUI casks) applied via nix-darwin. Home Manager activation is generic by OS/arch (`ubuntu-<system>`, `macos-<system>`), with a host-specific Darwin config when one exists.
 
 ### Adding a New Package
 

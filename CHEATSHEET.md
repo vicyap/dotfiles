@@ -63,7 +63,6 @@ From [`packages/shell/.functions`](./packages/shell/.functions), plus a few scri
 | `ccc`                            | AI-drafted git commit (uses `claude -p`); flags related unstaged files |
 | `dotfiles cd`                    | `cd ~/.dotfiles`                                             |
 | `usg`                            | Claude and Codex subscription usage windows                  |
-| `light` / `dark`                 | switch ghostty / bat / fzf / tmux / lazygit / claude themes live |
 | `compress <path>`                | create `<path>.tar.gz`                                       |
 | `decompress <archive>`           | expand tar.gz, tgz, tar.bz2, tar.xz, tar, zip, gz, bz2, xz   |
 | `img2jpg <input>`                | near-full-quality JPG (`-quality 92`)                        |
@@ -107,17 +106,6 @@ From [`packages/shell/.functions`](./packages/shell/.functions), plus a few scri
 ### Lazygit (in any repo)
 
 `?` shows the help overlay. Common flow: `Space` to stage, `c` to commit, `P` to push, `enter` to drill into a file's diff.
-
-## Themes
-
-The repo ships a live light/dark switcher:
-
-```sh
-dark      # Catppuccin Mocha across ghostty, bat, fzf, tmux, lazygit, claude (delta keeps its default)
-light     # GitHub Light High Contrast across the same
-```
-
-Behind the scenes, these write the theme line into `~/.config/ghostty/config` (a `git smudge`/`clean` filter keeps the working tree clean) and update `BAT_THEME`, `FZF_DEFAULT_OPTS`, `DELTA_FEATURES`, the lazygit theme file, the tmux source file, and the Claude Code config.
 
 ## One-time setup
 

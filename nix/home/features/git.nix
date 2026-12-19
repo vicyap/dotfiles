@@ -11,15 +11,6 @@
     options = {
       navigate = true;
       line-numbers = true;
-
-      # Light-mode feature, activated by `DELTA_FEATURES=+theme-light` which the
-      # `light`/`dark` switcher exports (see packages/zsh/.zsh/theme.zsh). delta
-      # only bundles standard syntax themes, so dark mode keeps delta's default
-      # dark theme rather than the custom "Catppuccin Mocha" bat theme.
-      theme-light = {
-        light = true;
-        syntax-theme = "GitHub";
-      };
     };
   };
 
@@ -48,12 +39,6 @@
 
       alias.initer =
         "!f() { git init && git commit --allow-empty --allow-empty-message --message ''; }; f";
-
-      # Normalize the live ghostty theme line back to the committed default.
-      filter.ghostty-theme = {
-        clean = "sed 's/^theme = .*/theme = Catppuccin Mocha/'";
-        smudge = "cat";
-      };
     };
   };
 }
