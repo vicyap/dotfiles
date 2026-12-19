@@ -39,6 +39,7 @@
     };
     casks = [
       "obs"
+      "rex-app" # also links the rex CLI to /opt/homebrew/bin/rex
       "secretive"
       "swiftbar"
       "font-jetbrains-mono-nerd-font"
