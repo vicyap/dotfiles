@@ -17,6 +17,7 @@
     ./features/tmux.nix
     ./features/zoxide.nix
     ./features/direnv.nix
+    ./features/rex.nix
   ];
 
   # Set once per home; do not bump casually — it gates opt-in behavior changes.

@@ -24,6 +24,13 @@
       url = "github:electrikmilk/cherri/v2.4.0";
       inputs.nixpkgs.follows = "nixpkgs-unstable";
     };
+    # Rex terminal multiplexer: prebuilt release binary plus its home-manager
+    # module (nix/home/features/rex.nix). The channel URL is locked to an
+    # immutable release URL; `nix flake update rex` moves to the newest stable.
+    rex = {
+      url = "https://pkgs.superlogical.com/rex/nix/stable.tar.gz";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
   };
 
   outputs =
@@ -33,6 +40,7 @@
       home-manager,
       nix-darwin,
       cherri,
+      rex,
       ...
     }:
     let
@@ -48,7 +56,7 @@
         }:
         home-manager.lib.homeManagerConfiguration {
           pkgs = nixpkgs.legacyPackages.${system};
-          extraSpecialArgs = { inherit nixpkgs-unstable; };
+          extraSpecialArgs = { inherit nixpkgs-unstable rex; };
           modules = [
             module
             {
@@ -106,7 +114,7 @@
             {
               home-manager.useGlobalPkgs = true;
               home-manager.useUserPackages = true;
-              home-manager.extraSpecialArgs = { inherit nixpkgs-unstable; };
+              home-manager.extraSpecialArgs = { inherit nixpkgs-unstable rex; };
               # Back up (rather than fail on) any non-symlink file in the way on
               # first activation; converge prunes stale repo symlinks beforehand.
               home-manager.backupFileExtension = "backup";
